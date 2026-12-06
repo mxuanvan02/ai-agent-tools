@@ -16,11 +16,17 @@ metadata:
 
 ## Khi nào dùng
 
-Dùng khi cần **quyết định cách dạy** và **nêu được căn cứ**, không phải khi cần đúng biểu mẫu:
+Dùng khi cần **quyết định cách dạy** và **nêu được căn cứ**, không phải khi cần đúng biểu mẫu.
+13 playbook chia 5 nhóm; mã đầy đủ kèm một dòng mô tả ở `references/index.md`:
 
-- thiết kế hoạt động khởi động hoặc ôn tập buộc học sinh nhớ lại;
-- chia lịch ôn cho một chương hoặc một mạch nội dung;
-- chứng minh một nhiệm vụ thật sự bồi dưỡng năng lực đã khai trong kế hoạch bài dạy.
+- **Học tập và trí nhớ** — `retrieval-practice-designer`, `spaced-practice-planner`,
+  `interleaving-planner`, `cognitive-load-analyser`, `worked-example-fading-designer`,
+  `dual-coding-slide-designer`
+- **Đánh giá vì học tập** — `hinge-question-designer`, `formative-feedback-designer`,
+  `criterion-rubric-builder`
+- **Ánh xạ GDPT 2018** — `competency-task-mapper`
+- **Hiểu biết AI** — `ai-output-audit-protocol`, `ai-hallucination-fact-check-protocol`
+- **Dạy học Tin học** — `program-tracing-error-analyser`
 
 **Không dùng khi** cần xuất hồ sơ đúng mẫu: việc đó thuộc `moet-teaching-plan-compliance` và
 `vietnamese-teaching-plan-production`. Gói này **không** sinh `.docx`.

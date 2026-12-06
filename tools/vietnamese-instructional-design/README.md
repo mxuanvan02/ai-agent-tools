@@ -14,7 +14,17 @@ Hai lớp bổ sung nhau. Gói này **không** sinh tài liệu; nó quyết đ�
 |---|---|---|
 | `retrieval-practice-designer` | Học tập và trí nhớ | strong |
 | `spaced-practice-planner` | Học tập và trí nhớ | strong |
+| `interleaving-planner` | Học tập và trí nhớ | moderate |
+| `cognitive-load-analyser` | Học tập và trí nhớ | strong |
+| `worked-example-fading-designer` | Học tập và trí nhớ | strong |
+| `dual-coding-slide-designer` | Học tập và trí nhớ | moderate |
+| `hinge-question-designer` | Đánh giá vì học tập | moderate |
+| `formative-feedback-designer` | Đánh giá vì học tập | strong |
+| `criterion-rubric-builder` | Đánh giá vì học tập | moderate |
 | `competency-task-mapper` | Ánh xạ chương trình GDPT 2018 | practitioner |
+| `ai-output-audit-protocol` | Hiểu biết AI cho học sinh | emerging |
+| `ai-hallucination-fact-check-protocol` | Hiểu biết AI cho học sinh | emerging |
+| `program-tracing-error-analyser` | Dạy học Tin học | moderate |
 
 Danh mục đầy đủ: [`references/index.md`](references/index.md).
 Ràng buộc bối cảnh dùng chung: [`references/vi-context.md`](references/vi-context.md).
