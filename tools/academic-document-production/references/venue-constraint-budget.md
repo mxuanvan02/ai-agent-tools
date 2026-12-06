@@ -43,6 +43,17 @@ specifying `6.000 - 10.000 từ, bao gồm chú thích chân trang và danh mụ
 tham khảo (không bao gồm tóm tắt hay từ khóa)` — so notes and bibliography are
 **inside** the cap and the abstracts are **outside** it.
 
+### Composition floors on the reference list
+
+Some venues enforce a **composition floor** in addition to a total count floor—for example, at least 15 entries with **journal articles ≥ 80%** of the total. When a study legitimately requires $K$ non-journal sources (statutes, regulations, monographs, technical reports, preprints), the total reference count $N$ has an algebraic lower bound:
+
+$$N \ge \frac{K}{1 - r_{\min}}$$
+
+For $r_{\min} = 0.80$ and $K = 10$ non-journal entries, $N \ge 50$ ($40$ journal articles $+ 10$ non-journal entries $= 80.0\%$). Two operational consequences follow:
+
+1. **Adding a companion preprint or under-review manuscript lowers the journal share** because it increments $N$ without incrementing the peer-reviewed journal count. Verify whether the target venue counts preprints as non-journal items before adding one at revision time.
+2. **Raise the ratio via targeted pruning of dispensable non-journal books or adding verified Q1 journal citations**, never by dropping primary legal or regulatory authorities that ground the paper's claims. Report both strict (peer-reviewed journal articles only) and lenient (including indexed working-paper series) ratios at delivery.
+
 ## 2. Budget accounting
 
 When notes and bibliography count against the cap, the budget must be

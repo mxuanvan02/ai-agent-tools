@@ -207,3 +207,11 @@ Rules:
    manuscript, grep the build scripts for the old literal in the same pass. Build
    scripts carry the manuscript's structure as hardcoded strings and are the last
    place anyone looks.
+
+## 9. Double-blind cross-zone sweep, lock files, and Headless Chrome PDF fallback
+
+1. **Guard author-header predicates by section state.** Matching `text.startswith(first_author)` formats the opening author line correctly and silently formats the first line of the trailing Author Bio block in bold centered header style. Gate header rules with `not in_author_info` (and check visually on the final pages).
+2. **Redact acronyms embedded inside companion dataset/preprint names.** A double-blind sweep over author names, affiliations, emails, and grant codes misses an institutional acronym embedded in a companion dataset or preprint identifier (e.g., an abbreviation of the authors' institute inside a benchmark name). Add every institutional acronym and companion manuscript identifier to both the DOCX and PDF blind-leak regexes.
+3. **Respect active Microsoft Word lock files (`~$*.docx`).** Before archiving or overwriting a source `.docx` inside a shared folder, check for `~$<stem>.docx`. Never move or overwrite an actively locked file silently.
+4. **macOS `docx2pdf` sandbox stall and Headless Chrome fallback.** On macOS, `docx2pdf` hides Microsoft Word (`visible = false`) before issuing `word.open(...)`, which stalls indefinitely if Word raises a sandbox file-access prompt on newly created files. Restore Word visibility (`System Events`), cancel the hung task rather than polling, and—if immediate page-budget verification is needed—render an exact-geometry HTML mirror (`@page { size: W H; margin: M; }`) via Headless Chrome while explicitly marking the PDF as a Chrome layout mirror until the author runs Word *Save As PDF*.
+5. **Prevent Vietnamese diacritic clipping at Chrome PDF page breaks.** Stacked Vietnamese diacritics (`ắ, ằ, ẫ, ỗ, ễ`) extend above the CSS line box and bleed onto the bottom of the preceding page when Chrome slices a continuous canvas. Add `padding-top: 1.8–2.0pt` (offsetting `margin-top` by the same `2pt`) plus `break-inside: avoid` on body paragraphs and reference entries, then assert programmatically via `pymupdf` that **0** pages start or end with a `≤ 3`-character non-digit fragment.

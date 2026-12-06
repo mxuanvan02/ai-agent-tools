@@ -148,3 +148,16 @@ tạp chí** (Schroter và cs.; Baxt và cs. — cần verify DOI qua Crossref t
 cite) mới là nơi có đúng mô hình "ground truth do tác giả tạo ra + đo detection
 rate", vì văn liệu item-writing flaw chỉ đo *tần suất lỗi* hoặc *tác động lên
 psychometrics*, không đo *khả năng phát hiện*.
+
+## 8. Kiểm định độ kín tổ hợp và ca biên cho bảng quy tắc rời rạc
+
+Khi bài báo đề xuất một bảng phán quyết tuần tự trên không gian rời rạc (ví dụ $B$ trạng thái điều kiện tiên quyết $\times M$ mức cho $K$ tiêu chí), **tuyệt đối không tuyên bố "kín trên toàn bộ $B \times M^K$ trạng thái"** chỉ bằng suy luận tay:
+
+1. **Chạy vét cạn bằng mã (`itertools.product`)** trên hai miền: (a) toàn bộ tích Đề-các không ràng buộc, và (b) tập trạng thái hợp lệ sau khi áp điều kiện bắt buộc của phiếu. Nếu miền không ràng buộc còn trạng thái rơi ngoài bảng (ví dụ $34$ trạng thái khi tiêu chí bắt buộc bị ghi *Không áp dụng*), phải nêu rõ cả hai con số trong văn bản.
+2. **Kiểm tra ca biên theo bậc nhận thức / dạng câu hỏi:** thử nghiệm tường minh một câu hỏi hợp lệ ở bậc thấp nhất (ví dụ *Nhận biết*, *Thông hiểu*, hoặc tự luận ngắn không có phương án nhiễu). Nếu quy tắc phê duyệt đòi hỏi *"ít nhất một tiêu chí phân tích tình huống đạt"* trong khi bảng tiêu chí chỉ áp dụng nhóm đó từ bậc *Vận dụng* trở lên, mọi câu hỏi bậc thấp hợp lệ đều bị kẹt vĩnh viễn không đạt phán quyết dùng được. Phải phân nhánh điều kiện phê duyệt theo bậc nhận thức ngay trong bảng quy tắc.
+
+## 9. Trích dẫn bộ ngữ liệu / bản thảo đồng hành đang phản biện
+
+- **Theo chuẩn APA 7th**, bản thảo đang gửi phản biện chỉ ghi `[Bản thảo đang phản biện]` (hoặc `[Bản tiền ấn phẩm]`) và **không ghi tên tạp chí đích đang xét duyệt**.
+- Để sớm có **DOI ổn định miễn phí** cho bộ ngữ liệu hoặc bản thảo đồng hành trước khi bài chính thức được nhận đăng, kiểm tra chính sách tiền ấn phẩm của tạp chí rồi gửi lên kho mở phù hợp: **Zenodo** (cấp DOI tức thì cho cả dữ liệu lẫn bài viết), **OSF Preprints / EdArXiv** (phù hợp KHGD & KHXH), hoặc **SSRN** (phù hợp Luật & Kinh tế). Trong bản ẩn danh, ẩn cả chữ viết tắt cơ quan nằm trong tên bộ ngữ liệu.
+
