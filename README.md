@@ -26,6 +26,7 @@ A curated monorepo of installable tools and skills for AI agents. Each tool is i
 | [`code-review-gates`](tools/code-review-gates/) | Review machinery for changes produced faster than a human can read them: risk tier from the change (not the author), findings need evidence and a response, review rounds are capped, and noise is measured from what authors actually do. Four mechanisms, each with a script and tests that prove the gate can fail | `tools/code-review-gates/SKILL.md` |
 | [`latex-slide-template`](tools/latex-slide-template/) | Beamer 16:9 LaTeX slide template for academic talks: Vietnamese T5 encoding, colour system, cover/contents/content/conclusion/Q&A structure, and placeholder slots for the presenter's own logos and institution names | `tools/latex-slide-template/README.md` |
 | [`product-application-slide-deck`](tools/product-application-slide-deck/) | Build applied-product presentation decks for education competitions: 15-slide structure with real screenshots, speaker notes with video scripts, and highlight animations for demo videos. Validates slide count, element bounds, aspect ratios, and speaker notes | `tools/product-application-slide-deck/SKILL.md` |
+| [`vietnamese-instructional-design`](tools/vietnamese-instructional-design/) | **Field: giáo dục.** Evidence-based instructional-design playbooks for Vietnamese upper-secondary teaching: retrieval practice, spaced practice, competency mapping. Every playbook carries a Crossref-verified DOI or a named legal document, states what changes for a 45-student / 45-minute lesson, is generated from one machine-readable asset with a drift check, and is covered by tests that prove each gate can fail | `tools/vietnamese-instructional-design/SKILL.md` |
 
 ## Validation
 
@@ -74,6 +75,15 @@ python3 -m py_compile tools/latex-slide-template/scripts/*.py
 python3 -m unittest discover -s tools/code-review-gates/tests -v
 # offline gate: reads the live routing config, makes no network call, needs no key
 python3 tools/jev-routing-relay-ops/scripts/probe_routing_pool.py --self-check --prefix <relay-prefix>
+# instructional design: references must match the playbook asset, evidence and context
+# budgets enforced, 17 tests of which 8 prove each gate can fail
+python3 tools/vietnamese-instructional-design/scripts/build_playbooks.py --check
+python3 tools/vietnamese-instructional-design/scripts/validate_playbooks.py
+python3 tools/vietnamese-instructional-design/scripts/public_hygiene_check.py
+python3 -m py_compile tools/vietnamese-instructional-design/scripts/*.py tools/vietnamese-instructional-design/tests/*.py
+python3 -m unittest discover -s tools/vietnamese-instructional-design/tests -v
+# network gate, run when the playbook asset changes (not part of CI):
+#   python3 tools/vietnamese-instructional-design/scripts/citation_check.py
 ```
 
 The PowerPoint integration does not vendor the upstream engines. Its installer fetches pinned upstream versions, applies a narrowly scoped MIT-compatible patch, installs only the pinned core generation dependencies, and excludes optional AGPL `PyMuPDF` by default.

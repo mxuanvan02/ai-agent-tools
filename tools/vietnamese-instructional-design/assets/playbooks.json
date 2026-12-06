@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "note": "Nguồn duy nhất của 13 playbook. references/ được sinh từ file này bằng scripts/build_playbooks.py; sửa tay file đã sinh là drift và build sẽ đỏ.",
+  "playbooks": [
+    {
+      "id": "retrieval-practice-designer",
+      "domain": "hoc-tap-tri-nho",
+      "domain_title": "Học tập và trí nhớ",
+      "title": "Thiết kế hoạt động nhớ lại (retrieval practice)",
+      "trigger": "khi cần hoạt động khởi động hoặc ôn tập buộc học sinh lấy lại thông tin từ trí nhớ thay vì đọc lại tài liệu",
+      "evidence_strength": "strong",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1111/j.1467-9280.2006.01693.x",
+          "expect_title": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention",
+          "cite": "Roediger & Karpicke (2006), Psychological Science 17(3), 249-255",
+          "claim": "Kiểm tra lại sau khi học giữ được nhiều hơn đọc lại, hiệu ứng rõ nhất ở lần đo chậm"
+        },
+        {
+          "type": "doi",
+          "id": "10.1037/a0037559",
+          "expect_title": "The effect of testing versus restudy on retention: A meta-analytic review of the testing effect",
+          "cite": "Rowland (2014), Psychological Bulletin 140(6), 1432-1463",
+          "claim": "Phân tích gộp: hiệu ứng kiểm tra cỡ trung bình, lớn hơn khi có phản hồi đúng sai"
+        },
+        {
+          "type": "doi",
+          "id": "10.1126/science.1152408",
+          "expect_title": "The Critical Importance of Retrieval for Learning",
+          "cite": "Karpicke & Roediger (2008), Science 319(5865), 966-968",
+          "claim": "Nhớ lại nhiều lần hiệu quả hơn đọc lại nhiều lần, dù học sinh tự đánh giá ngược lại"
+        }
+      ],
+      "decisions": [
+        "Chọn dạng nhớ lại theo mức khó của nội dung, không theo thời gian còn lại của tiết",
+        "Số lượt nhớ lại phải nhiều hơn số lượt đọc lại trong cùng một tiết",
+        "Đặt câu hỏi sau khi học xong một khối nội dung, không xen ngay sau từng ý nhỏ",
+        "Giữ điểm thấp hoặc không điểm: mục tiêu là chẩn đoán chỗ hổng, không xếp hạng học sinh"
+      ],
+      "inputs": [
+        {
+          "field": "noi_dung",
+          "type": "string",
+          "description": "Khối kiến thức hoặc kỹ năng cần học sinh nhớ lại"
+        },
+        {
+          "field": "trinh_do",
+          "type": "string",
+          "description": "Lớp và mức nền hiện có của học sinh"
+        },
+        {
+          "field": "so_cau",
+          "type": "integer",
+          "description": "Số câu tối đa cho một lượt, gợi ý 6 đến 8 với tiết 45 phút"
+        }
+      ],
+      "outputs": [
+        {
+          "field": "bo_cau_hoi",
+          "type": "array",
+          "description": "Danh sách câu hỏi kèm đáp án chấp nhận được"
+        },
+        {
+          "field": "thang_do_hieu",
+          "type": "string",
+          "description": "Cách đọc kết quả để biết cả lớp đã nắm hay chưa"
+        },
+        {
+          "field": "ghi_chu_cham",
+          "type": "string",
+          "description": "Tiêu chí chấp nhận câu trả lời, tránh chấm theo cảm tính"
+        }
+      ],
+      "vi_fit": [
+        "Lớp khoảng 45 học sinh, tiết 45 phút: tối đa 6 đến 8 câu mỗi lượt, giữ trong 5 đến 7 phút",
+        "Không có trợ giảng: dùng phiếu A4 cắt đôi hoặc thẻ màu giơ tay, không chấm từng em",
+        "Chỉ có máy chiếu: hiện từng câu, học sinh viết vào vở, không phát đề in",
+        "Không yêu cầu điện thoại cá nhân, để hoạt động chạy được ở lớp không có thiết bị"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT (CTGDPT 2018) — năng lực tự chủ và tự học",
+        "Công văn 5512/BGDĐT-GDTrH — hoạt động khởi động và luyện tập trong kế hoạch bài dạy"
+      ],
+      "fail_modes": [
+        "Gọi là nhớ lại nhưng thực chất là đọc lại ghi chú rồi chép xuống",
+        "Câu hỏi quá rộng nên không chẩn đoán được lỗ hổng cụ thể nào",
+        "Cho điểm cao vào hoạt động đầu tiết, khiến học sinh giấu chỗ chưa biết"
+      ],
+      "chains_with": [
+        "vietnamese-teaching-plan-production",
+        "spaced-practice-planner"
+      ]
+    },
+    {
+      "id": "spaced-practice-planner",
+      "domain": "hoc-tap-tri-nho",
+      "domain_title": "Học tập và trí nhớ",
+      "title": "Lập lịch ôn tập giãn cách (spaced practice)",
+      "trigger": "khi cần chia một khối kiến thức thành nhiều lần ôn rải theo thời gian thay vì dồn vào một buổi",
+      "evidence_strength": "strong",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1037/0033-2909.132.3.354",
+          "expect_title": "Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis",
+          "cite": "Cepeda, Pashler, Vul, Wixted & Rohrer (2006), Psychological Bulletin 132(3), 354-380",
+          "claim": "Học giãn cách giữ được nhiều hơn học dồn; khoảng giãn tối ưu phụ thuộc khoảng thời gian cần nhớ"
+        },
+        {
+          "type": "doi",
+          "id": "10.1111/j.1467-9280.2008.02209.x",
+          "expect_title": "Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention",
+          "cite": "Cepeda, Vul, Rohrer, Wixted & Pashler (2008), Psychological Science 19(11), 1095-1102",
+          "claim": "Khoảng giãn tối ưu tăng theo độ dài cần nhớ, gần một tỉ lệ cố định của khoảng đó"
+        }
+      ],
+      "decisions": [
+        "Đặt khoảng giãn theo thời điểm cần nhớ, không theo số buổi còn lại của chương",
+        "Lần ôn đầu ngắn, các lần sau dài dần; không chia đều máy móc",
+        "Mỗi lần ôn là một lượt nhớ lại, không phải một lượt đọc lại tóm tắt",
+        "Ghi lịch ôn vào kế hoạch bài dạy để không bị tiết khác chiếm chỗ"
+      ],
+      "inputs": [
+        {
+          "field": "noi_dung",
+          "type": "string",
+          "description": "Khối kiến thức cần giữ lại lâu"
+        },
+        {
+          "field": "moc_can_nho",
+          "type": "string",
+          "description": "Thời điểm cần nhớ tốt: kiểm tra giữa kỳ, cuối kỳ, hay thi tốt nghiệp"
+        },
+        {
+          "field": "quy_mo_tiet",
+          "type": "integer",
+          "description": "Số tiết có thể dành cho ôn tập trong quỹ thời gian thực tế"
+        }
+      ],
+      "outputs": [
+        {
+          "field": "lich_on",
+          "type": "array",
+          "description": "Các mốc ôn kèm nội dung từng mốc"
+        },
+        {
+          "field": "ly_do_khoang_giang",
+          "type": "string",
+          "description": "Giải thích ngắn vì sao chọn các khoảng đó"
+        },
+        {
+          "field": "canh_bao_tai",
+          "type": "string",
+          "description": "Điểm dễ quá tải nếu ghép với môn khác cùng tuần"
+        }
+      ],
+      "vi_fit": [
+        "Tiết 45 phút, lớp khoảng 45 học sinh: mỗi lần ôn chỉ chiếm 5 đến 10 phút đầu tiết",
+        "Không có hệ thống nhắc tự động: lịch ôn phải ghi trong kế hoạch dạy, không dựa vào ứng dụng",
+        "Tuần có nhiều bài kiểm tra: giảm số mốc ôn thay vì tăng thời lượng mỗi mốc",
+        "Học sinh học nhiều môn: mỗi mốc ôn tối đa 2 khối kiến thức để tránh dồn ứ"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT (CTGDPT 2018) — yêu cầu ôn tập và củng cố trong từng mạch nội dung",
+        "Công văn 5512/BGDĐT-GDTrH — phân phối chương trình làm căn cứ đặt mốc ôn"
+      ],
+      "fail_modes": [
+        "Chia đều khoảng giãn cho đẹp lịch, bỏ qua việc lần ôn đầu phải ngắn",
+        "Biến lần ôn thành buổi đọc lại tóm tắt, mất chính cơ chế tạo hiệu quả",
+        "Dồn toàn bộ mốc ôn vào tuần cuối trước khi kiểm tra"
+      ],
+      "chains_with": [
+        "retrieval-practice-designer",
+        "vietnamese-teaching-plan-production"
+      ]
+    },
+    {
+      "id": "competency-task-mapper",
+      "domain": "anh-xa-ctgdpt",
+      "domain_title": "Ánh xạ chương trình GDPT 2018",
+      "title": "Ánh xạ nhiệm vụ học tập vào phẩm chất và năng lực",
+      "trigger": "khi cần chứng minh một hoạt động hoặc nhiệm vụ thật sự bồi dưỡng phẩm chất và năng lực đã khai trong kế hoạch bài dạy, thay vì khai cho đủ mục",
+      "evidence_strength": "practitioner",
+      "sources": [
+        {
+          "type": "doc",
+          "id": "32/2018/TT-BGDĐT",
+          "cite": "Thông tư 32/2018/TT-BGDĐT — Chương trình giáo dục phổ thông",
+          "claim": "Khung phẩm chất chủ yếu và năng lực cốt lõi làm căn cứ khai báo"
+        },
+        {
+          "type": "doc",
+          "id": "5512/BGDĐT-GDTrH",
+          "cite": "Công văn 5512/BGDĐT-GDTrH",
+          "claim": "Mẫu kế hoạch bài dạy yêu cầu nêu mục tiêu về phẩm chất và năng lực"
+        }
+      ],
+      "decisions": [
+        "Mỗi nhiệm vụ chỉ ánh xạ tới tối đa 2 năng lực, để không biến bảng thành danh sách trang trí",
+        "Chỉ nhận ánh xạ khi có bằng chứng quan sát được: sản phẩm, lời nói, hay hành vi cụ thể",
+        "Tách năng lực chung khỏi năng lực đặc thù môn, không gộp chung một cột",
+        "Khai đúng mức: nhiệm vụ nhỏ thì nhận 1 năng lực, không suy ra cả 5 phẩm chất"
+      ],
+      "inputs": [
+        {
+          "field": "nhiem_vu",
+          "type": "string",
+          "description": "Mô tả nhiệm vụ học sinh thực hiện trong tiết"
+        },
+        {
+          "field": "mon_hoc",
+          "type": "string",
+          "description": "Môn và lớp, để xác định năng lực đặc thù cần xét"
+        },
+        {
+          "field": "san_pham",
+          "type": "string",
+          "description": "Sản phẩm hoặc hành vi quan sát được dùng làm bằng chứng"
+        }
+      ],
+      "outputs": [
+        {
+          "field": "bang_anh_xa",
+          "type": "array",
+          "description": "Từng nhiệm vụ kèm phẩm chất, năng lực chung, năng lực đặc thù và bằng chứng"
+        },
+        {
+          "field": "anh_xa_bi_tu_choi",
+          "type": "array",
+          "description": "Các ánh xạ đã cân nhắc nhưng loại, kèm lý do thiếu bằng chứng"
+        },
+        {
+          "field": "goi_y_dieu_chinh",
+          "type": "string",
+          "description": "Sửa nhiệm vụ để bằng chứng quan sát được rõ hơn"
+        }
+      ],
+      "vi_fit": [
+        "Bảng mục tiêu trong kế hoạch bài dạy thường bị khai trùng: công cụ này phải chỉ ra chỗ trùng để cắt",
+        "Lớp đông, thời gian quan sát ít: chỉ nhận ánh xạ có bằng chứng thu được trong 45 phút",
+        "Giữ nguyên mẫu phụ lục của Công văn 5512, không tự đổi cột",
+        "Nhiều trường yêu cầu đủ 5 phẩm chất trong mọi bài: nêu rõ đây là khai cho đủ, không phải bằng chứng"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — 5 phẩm chất chủ yếu, 10 năng lực cốt lõi",
+        "Công văn 5512/BGDĐT-GDTrH — mục tiêu về phẩm chất và năng lực trong kế hoạch bài dạy"
+      ],
+      "fail_modes": [
+        "Khai cả 5 phẩm chất cho một tiết 45 phút mà không có bằng chứng nào",
+        "Gán năng lực chung cho mọi hoạt động, khiến bảng mất khả năng phân biệt",
+        "Ánh xạ theo tên gọi của hoạt động thay vì theo việc học sinh thực sự làm"
+      ],
+      "chains_with": [
+        "moet-teaching-plan-compliance",
+        "cv5512-compliance-audit"
+      ]
+    }
+  ]
+}
