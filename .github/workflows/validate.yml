@@ -153,3 +153,16 @@ jobs:
           python3 tools/code-review-gates/scripts/public_hygiene_check.py
           python3 -m py_compile tools/code-review-gates/scripts/*.py
           python3 -m unittest discover -s tools/code-review-gates/tests -v
+
+      - name: Validate vietnamese-instructional-design
+        # Static literal paths only; no ${{ }} expressions, no attacker-controlled
+        # input reaches a shell. Same pattern as the steps above.
+        # citation_check.py is deliberately absent: it resolves DOIs over the network,
+        # and a green build must not depend on api.crossref.org being reachable. Run it
+        # locally whenever the playbook asset changes.
+        run: |
+          python3 tools/vietnamese-instructional-design/scripts/build_playbooks.py --check
+          python3 tools/vietnamese-instructional-design/scripts/validate_playbooks.py
+          python3 tools/vietnamese-instructional-design/scripts/public_hygiene_check.py
+          python3 -m py_compile tools/vietnamese-instructional-design/scripts/*.py tools/vietnamese-instructional-design/tests/*.py
+          python3 -m unittest discover -s tools/vietnamese-instructional-design/tests -v

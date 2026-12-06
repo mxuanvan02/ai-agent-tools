@@ -27,6 +27,7 @@ A curated monorepo of installable tools and skills for AI agents. Each tool is i
 | [`latex-slide-template`](tools/latex-slide-template/) | Beamer 16:9 LaTeX slide template for academic talks: Vietnamese T5 encoding, colour system, cover/contents/content/conclusion/Q&A structure, and placeholder slots for the presenter's own logos and institution names | `tools/latex-slide-template/README.md` |
 | [`product-application-slide-deck`](tools/product-application-slide-deck/) | Build applied-product presentation decks for education competitions: 15-slide structure with real screenshots, speaker notes with video scripts, and highlight animations for demo videos. Validates slide count, element bounds, aspect ratios, and speaker notes | `tools/product-application-slide-deck/SKILL.md` |
 | [`latex-diff-and-revision-audit`](tools/latex-diff-and-revision-audit/) | Revised LaTeX manuscript workflow: additions-only yellow highlight PDF (`latexdiff` + `lualatex` + `lua-ul` with `Verbatim` restoration and body-only deletion stripping), AST prompt-to-source sync, and Vietnamese academic prose lint | `tools/latex-diff-and-revision-audit/SKILL.md` |
+| [`vietnamese-instructional-design`](tools/vietnamese-instructional-design/) | **Field: giáo dục.** Evidence-based instructional-design playbooks for Vietnamese upper-secondary teaching — 13 playbooks in 5 groups: memory and learning, assessment for learning, 2018 curriculum competency mapping, AI literacy, and teaching informatics. Every playbook carries a Crossref-verified DOI or a named legal document, states what changes for a 45-student / 45-minute lesson, is generated from one machine-readable asset with a drift check, and is covered by tests that prove each gate can fail | `tools/vietnamese-instructional-design/SKILL.md` |
 
 ## Validation
 
@@ -79,6 +80,15 @@ python3 tools/jev-routing-relay-ops/scripts/probe_routing_pool.py --self-check -
 python3 tools/latex-diff-and-revision-audit/scripts/public_hygiene_check.py
 python3 -m py_compile tools/latex-diff-and-revision-audit/scripts/*.py tools/latex-diff-and-revision-audit/tests/*.py
 python3 -m unittest discover -s tools/latex-diff-and-revision-audit/tests -v
+# instructional design: references must match the playbook asset, evidence and context
+# budgets enforced, 17 tests of which 8 prove each gate can fail
+python3 tools/vietnamese-instructional-design/scripts/build_playbooks.py --check
+python3 tools/vietnamese-instructional-design/scripts/validate_playbooks.py
+python3 tools/vietnamese-instructional-design/scripts/public_hygiene_check.py
+python3 -m py_compile tools/vietnamese-instructional-design/scripts/*.py tools/vietnamese-instructional-design/tests/*.py
+python3 -m unittest discover -s tools/vietnamese-instructional-design/tests -v
+# network gate, run when the playbook asset changes (not part of CI):
+#   python3 tools/vietnamese-instructional-design/scripts/citation_check.py
 ```
 
 The PowerPoint integration does not vendor the upstream engines. Its installer fetches pinned upstream versions, applies a narrowly scoped MIT-compatible patch, installs only the pinned core generation dependencies, and excludes optional AGPL `PyMuPDF` by default.

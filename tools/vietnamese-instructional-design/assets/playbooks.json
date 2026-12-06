@@ -1,0 +1,715 @@
+{
+  "schema_version": 1,
+  "note": "Nguồn duy nhất của 13 playbook. references/ được sinh từ file này bằng scripts/build_playbooks.py; sửa tay file đã sinh là drift và build sẽ đỏ.",
+  "playbooks": [
+    {
+      "id": "retrieval-practice-designer",
+      "domain": "hoc-tap-tri-nho",
+      "domain_title": "Học tập và trí nhớ",
+      "title": "Thiết kế hoạt động nhớ lại (retrieval practice)",
+      "trigger": "khi cần hoạt động khởi động hoặc ôn tập buộc học sinh lấy lại thông tin từ trí nhớ thay vì đọc lại tài liệu",
+      "evidence_strength": "strong",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1111/j.1467-9280.2006.01693.x",
+          "expect_title": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention",
+          "cite": "Roediger & Karpicke (2006), Psychological Science 17(3), 249-255",
+          "claim": "Kiểm tra lại sau khi học giữ được nhiều hơn đọc lại, rõ nhất ở lần đo chậm"
+        },
+        {
+          "type": "doi",
+          "id": "10.1037/a0037559",
+          "expect_title": "The effect of testing versus restudy on retention: A meta-analytic review of the testing effect",
+          "cite": "Rowland (2014), Psychological Bulletin 140(6), 1432-1463",
+          "claim": "Phân tích gộp: hiệu ứng kiểm tra cỡ trung bình, lớn hơn khi có phản hồi đúng sai"
+        },
+        {
+          "type": "doi",
+          "id": "10.1126/science.1152408",
+          "expect_title": "The Critical Importance of Retrieval for Learning",
+          "cite": "Karpicke & Roediger (2008), Science 319(5865), 966-968",
+          "claim": "Nhớ lại nhiều lần hiệu quả hơn đọc lại nhiều lần, dù học sinh tự đánh giá ngược lại"
+        }
+      ],
+      "decisions": [
+        "Chọn dạng nhớ lại theo mức khó của nội dung, không theo thời gian còn lại của tiết",
+        "Số lượt nhớ lại phải nhiều hơn số lượt đọc lại trong cùng một tiết",
+        "Đặt câu hỏi sau khi học xong một khối nội dung, không xen ngay sau từng ý nhỏ",
+        "Giữ điểm thấp hoặc không điểm: mục tiêu là chẩn đoán chỗ hổng, không xếp hạng"
+      ],
+      "inputs": [
+        {"field": "noi_dung", "type": "string", "description": "Khối kiến thức hoặc kỹ năng cần nhớ lại"},
+        {"field": "trinh_do", "type": "string", "description": "Lớp và mức nền hiện có của học sinh"},
+        {"field": "so_cau", "type": "integer", "description": "Số câu tối đa mỗi lượt, gợi ý 6 đến 8 với tiết 45 phút"}
+      ],
+      "outputs": [
+        {"field": "bo_cau_hoi", "type": "array", "description": "Danh sách câu hỏi kèm đáp án chấp nhận được"},
+        {"field": "thang_do_hieu", "type": "string", "description": "Cách đọc kết quả để biết cả lớp đã nắm hay chưa"},
+        {"field": "ghi_chu_cham", "type": "string", "description": "Tiêu chí chấp nhận câu trả lời, tránh chấm cảm tính"}
+      ],
+      "vi_fit": [
+        "Lớp khoảng 45 học sinh, tiết 45 phút: tối đa 6 đến 8 câu mỗi lượt, giữ trong 5 đến 7 phút",
+        "Không có trợ giảng: dùng phiếu A4 cắt đôi hoặc thẻ màu giơ tay, không chấm từng em",
+        "Chỉ có máy chiếu: hiện từng câu, học sinh viết vào vở, không phát đề in",
+        "Không yêu cầu điện thoại cá nhân, để hoạt động chạy được ở lớp không có thiết bị"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT (CTGDPT 2018) — năng lực tự chủ và tự học",
+        "Công văn 5512/BGDĐT-GDTrH — hoạt động khởi động và luyện tập"
+      ],
+      "fail_modes": [
+        "Gọi là nhớ lại nhưng thực chất là đọc lại ghi chú rồi chép xuống",
+        "Câu hỏi quá rộng nên không chẩn đoán được lỗ hổng cụ thể nào",
+        "Cho điểm cao vào hoạt động đầu tiết, khiến học sinh giấu chỗ chưa biết"
+      ],
+      "chains_with": ["spaced-practice-planner", "hinge-question-designer", "vietnamese-teaching-plan-production"]
+    },
+    {
+      "id": "spaced-practice-planner",
+      "domain": "hoc-tap-tri-nho",
+      "domain_title": "Học tập và trí nhớ",
+      "title": "Lập lịch ôn tập giãn cách (spaced practice)",
+      "trigger": "khi cần chia một khối kiến thức thành nhiều lần ôn rải theo thời gian thay vì dồn vào một buổi",
+      "evidence_strength": "strong",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1037/0033-2909.132.3.354",
+          "expect_title": "Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis",
+          "cite": "Cepeda, Pashler, Vul, Wixted & Rohrer (2006), Psychological Bulletin 132(3), 354-380",
+          "claim": "Học giãn cách giữ được nhiều hơn học dồn; khoảng giãn tối ưu phụ thuộc thời gian cần nhớ"
+        },
+        {
+          "type": "doi",
+          "id": "10.1111/j.1467-9280.2008.02209.x",
+          "expect_title": "Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention",
+          "cite": "Cepeda, Vul, Rohrer, Wixted & Pashler (2008), Psychological Science 19(11), 1095-1102",
+          "claim": "Khoảng giãn tối ưu tăng theo độ dài cần nhớ, gần một tỉ lệ cố định của khoảng đó"
+        }
+      ],
+      "decisions": [
+        "Đặt khoảng giãn theo thời điểm cần nhớ, không theo số buổi còn lại của chương",
+        "Lần ôn đầu ngắn, các lần sau dài dần; không chia đều máy móc",
+        "Mỗi lần ôn là một lượt nhớ lại, không phải một lượt đọc lại tóm tắt",
+        "Ghi lịch ôn vào kế hoạch bài dạy để tiết khác không chiếm chỗ"
+      ],
+      "inputs": [
+        {"field": "noi_dung", "type": "string", "description": "Khối kiến thức cần giữ lại lâu"},
+        {"field": "moc_can_nho", "type": "string", "description": "Thời điểm cần nhớ tốt: giữa kỳ, cuối kỳ hay thi tốt nghiệp"},
+        {"field": "quy_mo_tiet", "type": "integer", "description": "Số tiết có thể dành cho ôn tập trong quỹ thời gian thực tế"}
+      ],
+      "outputs": [
+        {"field": "lich_on", "type": "array", "description": "Các mốc ôn kèm nội dung từng mốc"},
+        {"field": "ly_do_khoang_giang", "type": "string", "description": "Giải thích ngắn vì sao chọn các khoảng đó"},
+        {"field": "canh_bao_tai", "type": "string", "description": "Điểm dễ quá tải nếu ghép với môn khác cùng tuần"}
+      ],
+      "vi_fit": [
+        "Tiết 45 phút, lớp khoảng 45 học sinh: mỗi lần ôn chỉ chiếm 5 đến 10 phút đầu tiết",
+        "Không có hệ thống nhắc tự động: lịch ôn phải ghi trong kế hoạch dạy, không dựa vào ứng dụng",
+        "Tuần có nhiều bài kiểm tra: giảm số mốc ôn thay vì tăng thời lượng mỗi mốc"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT (CTGDPT 2018) — yêu cầu ôn tập và củng cố theo từng mạch nội dung",
+        "Công văn 5512/BGDĐT-GDTrH — phân phối chương trình làm căn cứ đặt mốc ôn"
+      ],
+      "fail_modes": [
+        "Chia đều khoảng giãn cho đẹp lịch, bỏ qua việc lần ôn đầu phải ngắn",
+        "Biến lần ôn thành buổi đọc lại tóm tắt, mất chính cơ chế tạo hiệu quả",
+        "Dồn toàn bộ mốc ôn vào tuần cuối trước khi kiểm tra"
+      ],
+      "chains_with": ["retrieval-practice-designer", "vietnamese-teaching-plan-production"]
+    },
+    {
+      "id": "interleaving-planner",
+      "domain": "hoc-tap-tri-nho",
+      "domain_title": "Học tập và trí nhớ",
+      "title": "Xen kẽ dạng bài (interleaving)",
+      "trigger": "khi học sinh làm đúng từng dạng bài riêng lẻ nhưng lẫn lộn khi các dạng xuất hiện cùng nhau",
+      "evidence_strength": "moderate",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1007/s11251-007-9015-8",
+          "expect_title": "The shuffling of mathematics problems improves learning",
+          "cite": "Rohrer & Taylor (2007), Instructional Science 35(6), 481-498",
+          "claim": "Xáo trộn thứ tự bài tập toán cải thiện kết quả kiểm tra so với xếp theo dạng"
+        },
+        {
+          "type": "doi",
+          "id": "10.1037/bul0000209",
+          "expect_title": "Similarity matters: A meta-analysis of interleaved learning and its moderators",
+          "cite": "Brunmair & Richter (2019), Psychological Bulletin 145(11), 1029-1052",
+          "claim": "Hiệu ứng xen kẽ phụ thuộc mức giống nhau giữa các dạng bài, không đồng nhất mọi trường hợp"
+        }
+      ],
+      "decisions": [
+        "Chỉ xen kẽ khi các dạng bài dễ nhầm với nhau; xen kẽ dạng khác hẳn thường không có lợi",
+        "Dạy từng dạng đến mức tạm ổn trước, rồi mới xáo trộn",
+        "Nói rõ cho học sinh biết vì sao bị xáo trộn, nếu không các em coi là giáo viên lộn xộn",
+        "Giữ luyện tập xen kẽ ngắn và có phản hồi ngay, không để tích tụ lỗi"
+      ],
+      "inputs": [
+        {"field": "cac_dang_bai", "type": "array", "description": "Các dạng bài cần phân biệt"},
+        {"field": "muc_de_nham", "type": "string", "description": "Dấu hiệu học sinh đang nhầm dạng nào với dạng nào"},
+        {"field": "so_bai", "type": "integer", "description": "Số bài tập dự kiến cho một lượt luyện"}
+      ],
+      "outputs": [
+        {"field": "thu_tu_bai", "type": "array", "description": "Thứ tự bài tập đã xáo trộn kèm dạng của từng bài"},
+        {"field": "dau_hieu_nham", "type": "string", "description": "Cách nhận ra học sinh chọn sai dạng ngay tại lớp"}
+      ],
+      "vi_fit": [
+        "Tiết 45 phút, lớp khoảng 45 học sinh: một lượt xen kẽ chỉ nên 6 đến 8 bài",
+        "Không chấm từng bài: dùng đáp án treo bảng cho học sinh tự đối chiếu theo bước",
+        "Sách bài tập thường xếp theo dạng: phải tự xáo lại thứ tự, không dùng nguyên trình tự sách"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — yêu cầu vận dụng kiến thức vào tình huống phân biệt được",
+        "Công văn 5512/BGDĐT-GDTrH — hoạt động luyện tập trong kế hoạch bài dạy"
+      ],
+      "fail_modes": [
+        "Xen kẽ khi học sinh chưa nắm dạng nào, dẫn tới hỗn loạn thay vì phân biệt",
+        "Không nói lý do xáo trộn nên học sinh phàn nàn và giáo viên bỏ giữa chừng"
+      ],
+      "chains_with": ["retrieval-practice-designer", "worked-example-fading-designer"]
+    },
+    {
+      "id": "cognitive-load-analyser",
+      "domain": "hoc-tap-tri-nho",
+      "domain_title": "Học tập và trí nhớ",
+      "title": "Phân tích tải nhận thức của một hoạt động",
+      "trigger": "khi học sinh làm sai nhiều dù đã giảng kỹ, hoặc khi một slide hay một bài tập có quá nhiều thứ cùng lúc",
+      "evidence_strength": "strong",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1207/s15516709cog1202_4",
+          "expect_title": "Cognitive load during problem solving: Effects on learning",
+          "cite": "Sweller (1988), Cognitive Science 12(2), 257-285",
+          "claim": "Giải bài tập không có hướng dẫn tạo tải lớn và cản việc hình thành lược đồ nhận thức"
+        },
+        {
+          "type": "doi",
+          "id": "10.1207/S15326985EP3801_4",
+          "expect_title": "The expertise reversal effect",
+          "cite": "Kalyuga, Ayres, Chandler & Sweller (2003), Educational Psychologist 38(1), 23-31",
+          "claim": "Hỗ trợ giúp người mới lại cản trở người đã có nền, nên mức hỗ trợ phải theo trình độ"
+        }
+      ],
+      "decisions": [
+        "Tách nội dung cần học khỏi phần trang trí: bỏ mọi thứ không mang thông tin cần thiết",
+        "Với nội dung mới, giảm số bước phải tự suy ra cùng lúc; không gộp hai kỹ năng mới trong một bài",
+        "Bỏ dần hỗ trợ khi học sinh đã có nền, vì hỗ trợ thừa gây hiệu ứng đảo ngược",
+        "Đo bằng lỗi cụ thể học sinh mắc, không đo bằng cảm giác bài học nặng hay nhẹ"
+      ],
+      "inputs": [
+        {"field": "hoat_dong", "type": "string", "description": "Mô tả hoạt động hoặc bài tập cần phân tích"},
+        {"field": "trinh_do", "type": "string", "description": "Mức nền của nhóm học sinh sẽ làm hoạt động này"},
+        {"field": "loi_thuong_gap", "type": "array", "description": "Các lỗi học sinh hay mắc khi làm dạng bài này"}
+      ],
+      "outputs": [
+        {"field": "nguon_tai", "type": "array", "description": "Các nguồn tải nhận thức đã xác định, tách theo loại"},
+        {"field": "de_xuat_cat_giam", "type": "array", "description": "Việc cần bỏ hoặc tách khỏi hoạt động"},
+        {"field": "muc_ho_tro", "type": "string", "description": "Mức hỗ trợ phù hợp với trình độ nhóm đang dạy"}
+      ],
+      "vi_fit": [
+        "Máy chiếu độ phân giải thấp: chữ nhỏ và sơ đồ nhiều nhánh tự tạo tải không cần thiết",
+        "Lớp khoảng 45 học sinh: một hoạt động chỉ nên có một yêu cầu mới, không ghép thêm kỹ năng số",
+        "Học sinh vừa làm vừa nghe: giảm số bước phải nhớ đồng thời, ghi các bước lên bảng"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — nội dung dạy học phải phù hợp trình độ và phát triển năng lực",
+        "Công văn 5512/BGDĐT-GDTrH — mục tiêu bài dạy phải đo được, tránh gộp quá nhiều mục tiêu"
+      ],
+      "fail_modes": [
+        "Đổ lỗi cho học sinh lười thay vì xem lại hoạt động quá tải",
+        "Giữ nguyên hỗ trợ cho lớp đã khá, làm học sinh chán và giảm chú ý",
+        "Đo tải bằng cảm nhận của giáo viên thay vì bằng lỗi thực tế của học sinh"
+      ],
+      "chains_with": ["worked-example-fading-designer", "dual-coding-slide-designer"]
+    },
+    {
+      "id": "worked-example-fading-designer",
+      "domain": "hoc-tap-tri-nho",
+      "domain_title": "Học tập và trí nhớ",
+      "title": "Thiết kế ví dụ mẫu rồi bỏ dần (worked example fading)",
+      "trigger": "khi học sinh chưa thể tự giải một dạng bài mới và cần chuỗi ví dụ mẫu trước khi tự làm",
+      "evidence_strength": "strong",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1207/s1532690xci0201_3",
+          "expect_title": "The use of worked examples as a substitute for problem solving in learning algebra",
+          "cite": "Sweller & Cooper (1985), Cognition and Instruction 2(1), 59-89",
+          "claim": "Học bằng ví dụ mẫu tiết kiệm thời gian và giảm lỗi so với giải ngay từ bài đầu"
+        },
+        {
+          "type": "doi",
+          "id": "10.1207/S15326985EP3801_3",
+          "expect_title": "Structuring the transition from example study to problem solving in cognitive skill acquisition: A cognitive load perspective",
+          "cite": "Renkl & Atkinson (2003), Educational Psychologist 38(1), 15-22",
+          "claim": "Bỏ dần từng bước của ví dụ mẫu giúp chuyển sang tự giải mà không tăng tải đột ngột"
+        }
+      ],
+      "decisions": [
+        "Đặt ví dụ mẫu ở đầu bài, trong 10 đến 15 phút đầu, không để cuối tiết",
+        "Mỗi bước bỏ dần chỉ nên một bước, không bỏ nửa bài cùng lúc",
+        "Ví dụ mẫu phải làm đúng ngay đặc điểm khó nhất mà học sinh sắp gặp, kể cả dấu âm hoặc điều kiện biên",
+        "Không yêu cầu học sinh tự phát hiện cách giải khi chưa từng thấy dạng này"
+      ],
+      "inputs": [
+        {"field": "dang_bai", "type": "string", "description": "Dạng bài hoặc kỹ năng cần dạy"},
+        {"field": "diem_kho", "type": "string", "description": "Đặc điểm khó nhất học sinh sẽ gặp trong dạng này"},
+        {"field": "so_buoc_bo_dan", "type": "integer", "description": "Số bước dự kiến bỏ dần trong một tiết"}
+      ],
+      "outputs": [
+        {"field": "chuoi_vi_du", "type": "array", "description": "Ví dụ đầy đủ, rồi các bản đã bỏ dần từng bước"},
+        {"field": "bai_tu_giai", "type": "array", "description": "Bài học sinh tự làm sau khi hết chuỗi"},
+        {"field": "canh_bao_qua_tai", "type": "string", "description": "Điểm dễ bỏ dần quá nhanh trong 45 phút"}
+      ],
+      "vi_fit": [
+        "Tiết 45 phút: tối đa 3 ví dụ mẫu và 2 bài tự giải, không nhiều hơn",
+        "Chỉ có máy chiếu: chiếu từng bước và giữ bước cũ trên bảng để học sinh đối chiếu",
+        "Lớp khoảng 45 học sinh: ví dụ mẫu phải chép được vào vở trong thời gian cho phép",
+        "Không giả định học sinh tự xem lại ví dụ ở nhà, nên chuỗi phải trọn trong tiết"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — dạy học phát triển năng lực, có hướng dẫn ban đầu",
+        "Công văn 5512/BGDĐT-GDTrH — hoạt động hình thành kiến thức mới"
+      ],
+      "fail_modes": [
+        "Đưa ví dụ mẫu nhưng ví dụ không chứa chính đặc điểm khó học sinh sẽ gặp",
+        "Bỏ dần quá nhanh vì hết thời gian, biến tiết dạy thành tự phát hiện",
+        "Cho học sinh chép ví dụ mà không yêu cầu giải thích từng bước"
+      ],
+      "chains_with": ["cognitive-load-analyser", "interleaving-planner", "program-tracing-error-analyser"]
+    },
+    {
+      "id": "dual-coding-slide-designer",
+      "domain": "hoc-tap-tri-nho",
+      "domain_title": "Học tập và trí nhớ",
+      "title": "Thiết kế lời và hình song song (dual coding)",
+      "trigger": "khi bài trình chiếu chỉ toàn chữ, hoặc khi hình minh họa không giúp hiểu thêm mà chỉ để trang trí",
+      "evidence_strength": "moderate",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1037/h0084295",
+          "expect_title": "Dual coding theory: Retrospect and current status",
+          "cite": "Paivio (1991), Canadian Journal of Psychology 45(3), 255-287",
+          "claim": "Thông tin được mã hóa bằng cả lời và hình thì nhớ lại tốt hơn chỉ một kênh"
+        },
+        {
+          "type": "doi",
+          "id": "10.1207/S15326985EP3801_6",
+          "expect_title": "Nine ways to reduce cognitive load in multimedia learning",
+          "cite": "Mayer & Moreno (2003), Educational Psychologist 38(1), 43-52",
+          "claim": "Giảm tải khi học đa phương tiện: bỏ chi tiết thừa, đặt nhãn cạnh hình, tránh chồng kênh"
+        }
+      ],
+      "decisions": [
+        "Mỗi slide một ý, hình phải mang thông tin không thể thay bằng chữ mà không mất nghĩa",
+        "Đặt nhãn ngay cạnh chi tiết trên hình, không dùng chú thích đánh số rời",
+        "Bỏ hình trang trí và hiệu ứng không mang nội dung",
+        "Lời giảng đặt ở phần ghi chú, không đọc nguyên văn chữ trên slide"
+      ],
+      "inputs": [
+        {"field": "noi_dung", "type": "string", "description": "Nội dung cần trình bày"},
+        {"field": "y_chinh", "type": "array", "description": "Các ý chính, mỗi ý sẽ thành một slide"}
+      ],
+      "outputs": [
+        {"field": "bo_cuc_slide", "type": "array", "description": "Từng slide: ý chính, dạng hình, nhãn, lời giảng"},
+        {"field": "canh_bao_thua", "type": "array", "description": "Chi tiết nên bỏ vì không mang thông tin"}
+      ],
+      "vi_fit": [
+        "Máy chiếu cũ, độ tương phản thấp: dùng nền sáng, chữ đậm, tránh ảnh tối",
+        "Slide tối đa khoảng 30 từ, vì học sinh vừa đọc vừa nghe sẽ bỏ một kênh",
+        "Không in màu: hình phải đọc được khi in đen trắng nếu dùng làm phiếu",
+        "Bàn cuối lớp: cỡ chữ phải đủ lớn, không nhồi sơ đồ nhiều nhánh"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — yêu cầu sử dụng phương tiện dạy học phù hợp",
+        "Công văn 5512/BGDĐT-GDTrH — thiết bị dạy học ghi trong kế hoạch bài dạy"
+      ],
+      "fail_modes": [
+        "Thêm hình chỉ để slide đỡ trống, làm tăng tải mà không thêm thông tin",
+        "Đọc nguyên văn chữ trên slide khiến học sinh không phải xử lý gì",
+        "Nhồi cả bài vào một slide vì sợ thiếu nội dung"
+      ],
+      "chains_with": ["cognitive-load-analyser", "vietnamese-classroom-slide-production"]
+    },
+    {
+      "id": "hinge-question-designer",
+      "domain": "danh-gia-vi-hoc-tap",
+      "domain_title": "Đánh giá vì học tập",
+      "title": "Thiết kế câu hỏi bản lề (hinge question)",
+      "trigger": "khi cần biết ngay giữa tiết học sinh đã hiểu đủ để đi tiếp hay chưa, trước khi chuyển sang nội dung mới",
+      "evidence_strength": "moderate",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1080/0969595980050102",
+          "expect_title": "Assessment and classroom learning",
+          "cite": "Black & Wiliam (1998), Assessment in Education 5(1), 7-74",
+          "claim": "Đánh giá trong lớp có tác động rõ khi kết quả được dùng để điều chỉnh dạy ngay"
+        },
+        {
+          "type": "doi",
+          "id": "10.1007/s11092-008-9068-5",
+          "expect_title": "Developing the theory of formative assessment",
+          "cite": "Black & Wiliam (2009), Educational Assessment, Evaluation and Accountability 21(1), 5-31",
+          "claim": "Đánh giá vì học tập: thu thập bằng chứng rồi điều chỉnh, không chỉ ghi điểm"
+        }
+      ],
+      "decisions": [
+        "Một câu duy nhất, trả lời trong 2 phút, cả lớp cùng trả lời được",
+        "Mỗi phương án sai phải ứng với một hiểu sai cụ thể đã lường trước",
+        "Kết quả quyết định đi tiếp hay dạy lại, chứ không chỉ để ghi sổ",
+        "Đặt câu hỏi ở điểm chuyển ý, không đặt ở cuối tiết khi không còn thời gian sửa"
+      ],
+      "inputs": [
+        {"field": "diem_chuyen", "type": "string", "description": "Chỗ trong bài mà sau đó học sinh phải hiểu đúng mới đi tiếp được"},
+        {"field": "hieu_sai", "type": "array", "description": "Các hiểu sai đã biết của học sinh ở điểm này"}
+      ],
+      "outputs": [
+        {"field": "cau_hoi", "type": "string", "description": "Câu hỏi bản lề kèm các phương án"},
+        {"field": "doc_ket_qua", "type": "string", "description": "Mỗi phương án cho biết học sinh hiểu sai điều gì"},
+        {"field": "nhanh_xu_ly", "type": "string", "description": "Việc làm ngay nếu quá nửa lớp chọn sai"}
+      ],
+      "vi_fit": [
+        "Lớp khoảng 45 học sinh: dùng giơ tay hoặc thẻ A/B/C/D, đếm nhanh, không thu phiếu",
+        "Tiết 45 phút: tối đa 2 câu bản lề, mỗi câu không quá 3 phút",
+        "Chỉ có máy chiếu: hiện câu hỏi, không phát đề, để giữ nhịp tiết"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — đánh giá vì sự tiến bộ của học sinh",
+        "Công văn 5512/BGDĐT-GDTrH — hoạt động luyện tập và củng cố"
+      ],
+      "fail_modes": [
+        "Đặt câu hỏi quá dễ để cả lớp đúng, mất khả năng phát hiện hiểu sai",
+        "Có kết quả nhưng vẫn dạy tiếp cho kịp phân phối chương trình",
+        "Dùng phương án nhiễu không ứng với hiểu sai nào nên không đọc được gì"
+      ],
+      "chains_with": ["retrieval-practice-designer", "formative-feedback-designer", "cv5512-compliance-audit"]
+    },
+    {
+      "id": "formative-feedback-designer",
+      "domain": "danh-gia-vi-hoc-tap",
+      "domain_title": "Đánh giá vì học tập",
+      "title": "Thiết kế phản hồi có ích cho học sinh",
+      "trigger": "khi cần viết nhận xét cho bài làm của học sinh mà không biến nó thành lời khen hoặc lời chê chung chung",
+      "evidence_strength": "strong",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.3102/003465430298487",
+          "expect_title": "The Power of Feedback",
+          "cite": "Hattie & Timperley (2007), Review of Educational Research 77(1), 81-112",
+          "claim": "Phản hồi hiệu quả khi trả lời được: đi đâu, đang ở đâu, bước tiếp theo là gì"
+        },
+        {
+          "type": "doi",
+          "id": "10.1037/0033-2909.119.2.254",
+          "expect_title": "The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory",
+          "cite": "Kluger & DeNisi (1996), Psychological Bulletin 119(2), 254-284",
+          "claim": "Một phần ba phản hồi làm giảm kết quả, thường khi nhắm vào bản thân học sinh thay vì vào việc"
+        }
+      ],
+      "decisions": [
+        "Phản hồi nhắm vào việc làm và bước tiếp theo, không nhắm vào phẩm chất học sinh",
+        "Nêu cụ thể một chỗ đúng và một chỗ cần sửa, không liệt kê mọi lỗi",
+        "Kèm một việc làm được ngay, không chỉ mô tả lỗi",
+        "Không dùng lời khen chung ở đầu bài nhận xét, vì nó lấn át thông tin sửa lỗi"
+      ],
+      "inputs": [
+        {"field": "bai_lam", "type": "string", "description": "Bài làm hoặc sản phẩm của học sinh"},
+        {"field": "tieu_chi", "type": "string", "description": "Tiêu chí đánh giá đã công bố trước"},
+        {"field": "muc_tieu", "type": "string", "description": "Điều học sinh cần đạt sau bài này"}
+      ],
+      "outputs": [
+        {"field": "nhan_xet", "type": "string", "description": "Nhận xét ngắn theo ba câu hỏi của phản hồi hiệu quả"},
+        {"field": "buoc_tiep", "type": "string", "description": "Một việc học sinh làm được ngay"},
+        {"field": "canh_bao", "type": "string", "description": "Câu chữ nên tránh vì nhắm vào con người thay vì bài làm"}
+      ],
+      "vi_fit": [
+        "Lớp khoảng 45 học sinh: nhận xét phải viết nhanh, ưu tiên 1 đến 2 câu mỗi em",
+        "Sổ nhận xét giấy: dùng mẫu câu cố định để viết nhanh mà vẫn cụ thể",
+        "Học sinh quen nhận điểm hơn nhận xét: phải nói rõ nhận xét này dùng để làm gì"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — đánh giá bằng nhận xét và đánh giá vì sự tiến bộ",
+        "Công văn 5512/BGDĐT-GDTrH — hoạt động luyện tập kèm phản hồi"
+      ],
+      "fail_modes": [
+        "Mở đầu bằng lời khen chung rồi mới nêu lỗi, làm học sinh chỉ nhớ lời khen",
+        "Nhận xét nhắm vào thái độ hay năng khiếu của học sinh thay vì bài làm",
+        "Liệt kê mọi lỗi khiến học sinh không biết sửa chỗ nào trước"
+      ],
+      "chains_with": ["criterion-rubric-builder", "hinge-question-designer", "assessment-instrument-validity"]
+    },
+    {
+      "id": "criterion-rubric-builder",
+      "domain": "danh-gia-vi-hoc-tap",
+      "domain_title": "Đánh giá vì học tập",
+      "title": "Dựng rubric theo tiêu chí",
+      "trigger": "khi cần một bộ tiêu chí chấm công bố trước cho học sinh, dùng được cho nhiều bài khác nhau",
+      "evidence_strength": "moderate",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1016/j.edurev.2013.01.002",
+          "expect_title": "The use of scoring rubrics for formative assessment purposes revisited: A review",
+          "cite": "Panadero & Jonsson (2013), Educational Research Review 9, 129-144",
+          "claim": "Rubric có lợi cho học tập khi dùng để phản hồi và khi học sinh hiểu tiêu chí trước khi làm"
+        }
+      ],
+      "decisions": [
+        "Tiêu chí mô tả việc quan sát được trong bài làm, không mô tả thái độ hay năng khiếu",
+        "Tách các tiêu chí độc lập: một tiêu chí không quyết định điểm của tiêu chí khác",
+        "Công bố rubric trước khi học sinh làm bài, không chỉ dùng khi chấm",
+        "Chỉ dùng rubric để chẩn đoán và phản hồi; kiểm định công cụ thuộc skill khác"
+      ],
+      "inputs": [
+        {"field": "san_pham", "type": "string", "description": "Sản phẩm học sinh nộp và yêu cầu của đề"},
+        {"field": "muc_do", "type": "array", "description": "Các mức đạt dự kiến và mô tả từng mức"},
+        {"field": "trong_so", "type": "string", "description": "Cách quy điểm nếu môn yêu cầu điểm số"}
+      ],
+      "outputs": [
+        {"field": "rubric", "type": "array", "description": "Bảng tiêu chí, mức đạt và mô tả quan sát được"},
+        {"field": "huong_dan_dung", "type": "string", "description": "Cách giới thiệu rubric cho học sinh trước khi làm bài"},
+        {"field": "diem_mo_ho", "type": "array", "description": "Chỗ dễ chấm lệch giữa hai giáo viên"}
+      ],
+      "vi_fit": [
+        "Lớp khoảng 45 học sinh, nhiều bài cùng lúc: tối đa 4 tiêu chí để chấm được trong thời gian có",
+        "Tổ chuyên môn chấm chung: rubric phải đủ rõ để hai giáo viên cho kết quả gần nhau",
+        "Mẫu trình bày dạng bảng in được trên một trang A4, không cần thiết bị"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — đánh giá theo tiêu chí và mức đạt",
+        "Công văn 5512/BGDĐT-GDTrH — tiêu chí đánh giá trong kế hoạch bài dạy"
+      ],
+      "fail_modes": [
+        "Trộn nhiều tiêu chí vào một ô nên không biết học sinh yếu ở đâu",
+        "Công bố rubric sau khi chấm, biến nó thành công cụ biện minh điểm",
+        "Dùng từ mô tả cảm xúc như trình bày đẹp, chăm chỉ thay vì mô tả quan sát được"
+      ],
+      "chains_with": ["formative-feedback-designer", "assessment-instrument-validity", "vietnamese-assessment-dossier"]
+    },
+    {
+      "id": "competency-task-mapper",
+      "domain": "anh-xa-ctgdpt",
+      "domain_title": "Ánh xạ chương trình GDPT 2018",
+      "title": "Ánh xạ nhiệm vụ học tập vào phẩm chất và năng lực",
+      "trigger": "khi cần chứng minh một hoạt động thật sự bồi dưỡng phẩm chất và năng lực đã khai trong kế hoạch bài dạy, thay vì khai cho đủ mục",
+      "evidence_strength": "practitioner",
+      "sources": [
+        {
+          "type": "doc",
+          "id": "32/2018/TT-BGDĐT",
+          "cite": "Thông tư 32/2018/TT-BGDĐT — Chương trình giáo dục phổ thông",
+          "claim": "Khung phẩm chất chủ yếu và năng lực cốt lõi làm căn cứ khai báo"
+        },
+        {
+          "type": "doc",
+          "id": "5512/BGDĐT-GDTrH",
+          "cite": "Công văn 5512/BGDĐT-GDTrH",
+          "claim": "Mẫu kế hoạch bài dạy yêu cầu nêu mục tiêu về phẩm chất và năng lực"
+        }
+      ],
+      "decisions": [
+        "Mỗi nhiệm vụ chỉ ánh xạ tới tối đa 2 năng lực, để bảng còn khả năng phân biệt",
+        "Chỉ nhận ánh xạ khi có bằng chứng quan sát được: sản phẩm, lời nói, hành vi cụ thể",
+        "Tách năng lực chung khỏi năng lực đặc thù môn, không gộp chung một cột",
+        "Khai đúng mức: nhiệm vụ nhỏ thì nhận 1 năng lực, không suy ra cả 5 phẩm chất"
+      ],
+      "inputs": [
+        {"field": "nhiem_vu", "type": "string", "description": "Mô tả nhiệm vụ học sinh thực hiện trong tiết"},
+        {"field": "mon_hoc", "type": "string", "description": "Môn và lớp, để xác định năng lực đặc thù cần xét"},
+        {"field": "san_pham", "type": "string", "description": "Sản phẩm hoặc hành vi quan sát được dùng làm bằng chứng"}
+      ],
+      "outputs": [
+        {"field": "bang_anh_xa", "type": "array", "description": "Từng nhiệm vụ kèm phẩm chất, năng lực và bằng chứng"},
+        {"field": "anh_xa_bi_tu_choi", "type": "array", "description": "Ánh xạ đã cân nhắc nhưng loại, kèm lý do thiếu bằng chứng"},
+        {"field": "goi_y_dieu_chinh", "type": "string", "description": "Sửa nhiệm vụ để bằng chứng quan sát được rõ hơn"}
+      ],
+      "vi_fit": [
+        "Mục tiêu trong kế hoạch bài dạy thường bị khai trùng: phải chỉ ra chỗ trùng để cắt",
+        "Lớp đông, thời gian quan sát ít: chỉ nhận ánh xạ có bằng chứng thu được trong 45 phút",
+        "Giữ nguyên mẫu phụ lục của Công văn 5512, không tự đổi cột"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — 5 phẩm chất chủ yếu, 10 năng lực cốt lõi",
+        "Công văn 5512/BGDĐT-GDTrH — mục tiêu về phẩm chất và năng lực"
+      ],
+      "fail_modes": [
+        "Khai cả 5 phẩm chất cho một tiết 45 phút mà không có bằng chứng nào",
+        "Gán năng lực chung cho mọi hoạt động, khiến bảng mất khả năng phân biệt",
+        "Ánh xạ theo tên gọi của hoạt động thay vì theo việc học sinh thực sự làm"
+      ],
+      "chains_with": ["moet-teaching-plan-compliance", "cv5512-compliance-audit"]
+    },
+    {
+      "id": "ai-output-audit-protocol",
+      "domain": "ai-literacy",
+      "domain_title": "Hiểu biết AI cho học sinh",
+      "title": "Quy trình kiểm chứng câu trả lời của AI",
+      "trigger": "khi học sinh dùng công cụ AI để làm bài và cần một quy trình kiểm tra thay vì tin ngay câu trả lời",
+      "evidence_strength": "emerging",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1016/j.caeai.2021.100041",
+          "expect_title": "Conceptualizing AI literacy: An exploratory review",
+          "cite": "Ng, Leung, Chu & Qiao (2021), Computers and Education: Artificial Intelligence 2, 100041",
+          "claim": "Hiểu biết AI gồm bốn nhóm năng lực: biết, dùng, đánh giá và đạo đức, không chỉ biết dùng công cụ"
+        }
+      ],
+      "decisions": [
+        "Bắt buộc kiểm chứng ít nhất hai nguồn độc lập trước khi dùng một khẳng định của AI",
+        "Tách rõ phần học sinh tự kiểm chứng được với phần chỉ tin được vì nguồn uy tín",
+        "Yêu cầu học sinh ghi lại câu hỏi đã hỏi AI, không chỉ ghi kết quả",
+        "Chấm quy trình kiểm chứng, không chỉ chấm câu trả lời cuối"
+      ],
+      "inputs": [
+        {"field": "cau_tra_loi_ai", "type": "string", "description": "Nội dung AI đã trả lời cho học sinh"},
+        {"field": "muc_tieu_bai", "type": "string", "description": "Điều học sinh cần học từ bài này"}
+      ],
+      "outputs": [
+        {"field": "danh_sach_khang_dinh", "type": "array", "description": "Các khẳng định trong câu trả lời, tách riêng từng câu kiểm được"},
+        {"field": "ket_qua_kiem", "type": "array", "description": "Từng khẳng định kèm trạng thái: xác nhận được, sai, hay chưa kiểm được"},
+        {"field": "ghi_chu_quy_trinh", "type": "string", "description": "Học sinh đã kiểm bằng cách nào, để giáo viên chấm quy trình"}
+      ],
+      "vi_fit": [
+        "Không phải học sinh nào có thiết bị: tổ chức kiểm chứng theo nhóm 4, dùng một máy của giáo viên nếu cần",
+        "Tiết 45 phút: chỉ kiểm 3 đến 5 khẳng định, không kiểm cả bài",
+        "Nhiều em dùng AI ở nhà: quy trình phải làm được trên giấy, không phụ thuộc ứng dụng"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — năng lực tin học và năng lực tự chủ",
+        "Quy định hiện hành của Bộ GDĐT về nội dung giáo dục trí tuệ nhân tạo trong nhà trường"
+      ],
+      "fail_modes": [
+        "Học sinh chép câu trả lời rồi ghi nguồn là AI, coi đó là kiểm chứng",
+        "Giáo viên cấm dùng AI thay vì dạy cách kiểm, khiến học sinh vẫn dùng nhưng giấu",
+        "Kiểm bằng cách hỏi lại chính AI đó, tạo vòng xác nhận khép kín"
+      ],
+      "chains_with": ["ai-hallucination-fact-check-protocol", "evidence-verified-auditing"]
+    },
+    {
+      "id": "ai-hallucination-fact-check-protocol",
+      "domain": "ai-literacy",
+      "domain_title": "Hiểu biết AI cho học sinh",
+      "title": "Quy trình phát hiện AI bịa (hallucination)",
+      "trigger": "khi cần dạy học sinh nhận ra AI có thể bịa nguồn, bịa số liệu hoặc bịa trích dẫn một cách rất tự tin",
+      "evidence_strength": "emerging",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1145/3571730",
+          "expect_title": "Survey of Hallucination in Natural Language Generation",
+          "cite": "Ji và cộng sự (2023), ACM Computing Surveys 55(12), 1-38",
+          "claim": "Tổng quan về hiện tượng sinh nội dung không có căn cứ trong mô hình ngôn ngữ"
+        },
+        {
+          "type": "doi",
+          "id": "10.1038/s41598-023-41032-5",
+          "expect_title": "Fabrication and errors in the bibliographic citations generated by ChatGPT",
+          "cite": "Walters & Wilder (2023), Scientific Reports 13, 14045",
+          "claim": "Đo được tỉ lệ lớn trích dẫn do mô hình sinh ra là bịa hoặc sai thông tin thư mục"
+        }
+      ],
+      "decisions": [
+        "Mọi trích dẫn do AI đưa ra phải tra tận nguồn gốc trước khi dùng, không tin tên tác giả và năm",
+        "Tách ba trạng thái: kiểm được và đúng, kiểm được và sai, không kiểm được vì không tồn tại",
+        "Dạy học sinh nhận dấu hiệu nghi vấn: nguồn quá khớp câu hỏi, số liệu tròn, không có DOI",
+        "Không dùng chính AI để xác nhận nguồn do AI đưa ra"
+      ],
+      "inputs": [
+        {"field": "trich_dan", "type": "string", "description": "Trích dẫn hoặc số liệu AI đưa ra cần kiểm"},
+        {"field": "nguon_cho_phep", "type": "array", "description": "Các nguồn học sinh được phép tra trong bài"}
+      ],
+      "outputs": [
+        {"field": "bang_kiem", "type": "array", "description": "Từng trích dẫn kèm trạng thái và bằng chứng tra được"},
+        {"field": "dau_hieu_nghi", "type": "array", "description": "Dấu hiệu cho thấy một trích dẫn có khả năng bị bịa"},
+        {"field": "cach_ghi_lai", "type": "string", "description": "Cách ghi trong bài khi không kiểm được nguồn"}
+      ],
+      "vi_fit": [
+        "Nhiều nguồn nước ngoài không truy cập được từ lớp: phải có phương án ghi nhận chưa kiểm được thay vì bỏ qua",
+        "Tiết 45 phút: kiểm 2 đến 3 trích dẫn mỗi nhóm, không kiểm cả danh mục",
+        "Dùng được trên giấy: phiếu kiểm ba cột phát cho nhóm, không cần máy"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — năng lực tin học, yêu cầu đánh giá độ tin cậy thông tin",
+        "Quy định hiện hành của Bộ GDĐT về liêm chính học thuật trong nhà trường"
+      ],
+      "fail_modes": [
+        "Tin trích dẫn vì nó trông chuyên nghiệp và có năm xuất bản",
+        "Hỏi lại AI để xác nhận, nhận được câu xác nhận bịa thứ hai",
+        "Xoá trích dẫn khi không kiểm được thay vì ghi rõ chưa kiểm chứng"
+      ],
+      "chains_with": ["ai-output-audit-protocol", "evidence-verified-auditing"]
+    },
+    {
+      "id": "program-tracing-error-analyser",
+      "domain": "didactics-tin-hoc",
+      "domain_title": "Dạy học Tin học",
+      "title": "Phân tích lỗi khi học sinh đọc và chạy tay chương trình",
+      "trigger": "khi học sinh viết được code nhưng không đoán đúng chương trình làm gì, hoặc sửa lỗi bằng thử ngẫu nhiên",
+      "evidence_strength": "moderate",
+      "sources": [
+        {
+          "type": "doi",
+          "id": "10.1145/3230977.3231000",
+          "expect_title": "Evaluating the Efficiency and Effectiveness of Adaptive Parsons Problems",
+          "cite": "Ericson, Foley & Rick (2018), Proc. ICER 2018, 60-68",
+          "claim": "Bài tập sắp xếp lại dòng lệnh đạt hiệu quả học tập tương đương viết code nhưng tốn ít thời gian hơn"
+        },
+        {
+          "type": "doi",
+          "id": "10.1145/2361276.2361300",
+          "expect_title": "How do students solve parsons programming problems?",
+          "cite": "Helminen, Ihantola & Karavirta (2012), Proc. ICER 2012, 119-126",
+          "claim": "Học sinh giải bài sắp xếp dòng lệnh bằng nhiều chiến lược khác nhau, một số mô phỏng lại luồng thực thi"
+        },
+        {
+          "type": "doi",
+          "id": "10.1145/1041624.1041673",
+          "expect_title": "A multi-national study of reading and tracing skills in novice programmers",
+          "cite": "Lister và cộng sự (2004), SIGCSE Bulletin 36(4), 119-150",
+          "claim": "Nhiều sinh viên năm đầu không lần theo được luồng thực thi, dù viết được code mẫu"
+        }
+      ],
+      "decisions": [
+        "Kiểm tra kỹ năng lần theo luồng thực thi riêng, không gộp vào điểm viết code",
+        "Dùng bài tập sắp xếp dòng lệnh để tách kỹ năng cấu trúc khỏi cú pháp",
+        "Yêu cầu học sinh ghi giá trị biến theo từng bước trên giấy trước khi chạy máy",
+        "Phân loại lỗi theo ba nhóm: hiểu sai luồng, hiểu sai kiểu dữ liệu, lỗi cú pháp"
+      ],
+      "inputs": [
+        {"field": "doan_chuong_trinh", "type": "string", "description": "Đoạn code học sinh cần đọc hiểu"},
+        {"field": "ngon_ngu", "type": "string", "description": "Ngôn ngữ lập trình dùng trong bài"},
+        {"field": "loi_da_gap", "type": "array", "description": "Các lỗi học sinh đã mắc khi làm dạng này"}
+      ],
+      "outputs": [
+        {"field": "bang_lan_theo", "type": "array", "description": "Bảng giá trị biến theo từng bước thực thi"},
+        {"field": "nhom_loi", "type": "array", "description": "Lỗi được phân vào ba nhóm kèm câu hỏi chẩn đoán"},
+        {"field": "bai_sap_xep", "type": "array", "description": "Bài tập sắp xếp dòng lệnh cho đúng cấu trúc"}
+      ],
+      "vi_fit": [
+        "Phòng máy có thể không đủ máy cho từng em: phần lần theo luồng làm trên giấy, máy chỉ để chạy kiểm",
+        "Tiết 45 phút: một đoạn code không quá 12 dòng, nếu dài phải chia nhỏ",
+        "Học sinh quen sửa bằng cách chạy thử: phải yêu cầu ghi dự đoán trước khi chạy"
+      ],
+      "vi_regulation_refs": [
+        "Thông tư 32/2018/TT-BGDĐT — năng lực tin học: sử dụng và quản lí phương tiện công nghệ thông tin",
+        "Công văn 5512/BGDĐT-GDTrH — hoạt động luyện tập và vận dụng trong môn Tin học"
+      ],
+      "fail_modes": [
+        "Cho chạy thử ngay, học sinh sửa được nhưng không hiểu vì sao đúng",
+        "Chấm điểm viết code rồi kết luận học sinh hiểu chương trình",
+        "Đưa đoạn code quá dài khiến học sinh bỏ cuộc trước khi lần theo được luồng"
+      ],
+      "chains_with": ["worked-example-fading-designer", "cognitive-load-analyser"]
+    }
+  ]
+}
