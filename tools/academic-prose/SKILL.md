@@ -3,7 +3,7 @@ name: academic-prose
 description: Think through, structure, write, translate, revise, humanize, and audit academic discourse in Vietnamese and English. Automatically use whenever content serves an academic, scientific, research, higher-education, or scholarly purpose, including prose, manuscripts, reports, slides, teaching content, course materials, speaker notes, assessment items, English-to-Vietnamese and Vietnamese-to-English translation, and removal of AI writing patterns from scholarly text. Do not use to invent evidence, search literature, validate methods, discover citations, or manipulate document layout.
 license: MIT
 metadata:
-  version: "3.28.0"
+  version: "3.29.0"
 ---
 
 # Academic Prose
@@ -52,7 +52,10 @@ cohesion, and sentence realization. It does not establish whether a method,
 statistic, citation, or factual claim is true. Nor does it own the artifact that
 carries the prose: page and word budgets, journal templates, DOCX mechanics,
 LaTeX pre-submission checks, and bibliography rebuild belong to
-`academic-document-production`. When paired with a PDF
+`academic-document-production`. For Vietnamese and bilingual literary studies,
+comparative criticism, classical philology (Hán Nôm), and intellectual history,
+route to the standalone `literary-prose` skill instead so humanities cadence
+stays isolated from empirical reporting rules. When paired with a PDF
 translation tool, it supplies handoff translations while that tool owns
 extraction and reconstruction.
 
@@ -192,11 +195,12 @@ verdicts are licensed (`delete`, `recast`, `relocate`, `license`); **soften is
 forbidden**. Recast preserves the scope the internal sentence was carrying, or the
 repair becomes an overclaim.
 
-Venue ambition — venue tier, indexing, referee anticipation — is a **planning
-decision between author and collaborator**, not a claim about the world. It is
-licensed by genre (cover letter, revision notes) and blocking in a manuscript,
-thesis, report, or abstract. Repair by recasting to the scientific reason, never
-by deleting the substance.
+Venue ambition (`venue_ambition_leak`) — publication target, venue tier,
+indexing, or referee anticipation — is a **planning decision between author and
+collaborator**, not a claim about the world. It is licensed by `--genre`
+(cover letter, revision notes) and blocking in a manuscript, thesis, report, or
+abstract. Repair by recasting to the scientific reason, never by deleting the
+substance.
 
 Run the gate on every `draft`, `develop`, `revise`, `humanize`, `audit`, and
 `translate` delivery; one confirmed hit requires a whole-document sweep of both
@@ -287,160 +291,23 @@ A wrong-thread retrieval is a blocking failure: it can produce a fluent, well-su
 
 ## Plain-Reader Pass Is Independent of Technical Gates
 
-A clean build, citation check, scanner result, or successful peer review does not establish readability. For every substantial manuscript revision, perform a separate whole-document **plain-reader pass** from the beginning to the end. Read as an informed non-specialist who understands basic academic language but does not know the project's internal pipeline. At each paragraph ask: who acts, what happened, what does the number measure, why is the sentence here, and can the reader recover the claim without rereading?
+A clean build, citation check, or scanner result does not establish readability. Perform a separate whole-document **plain-reader pass** as an informed non-specialist checking who acts, what happened, what each number measures, and why each sentence belongs. Flag noun chains, unexplained abstractions, multiple denominators, compressed procedural history, config language, and unclear subjects; preserve every denominator, hedge, limitation, and boundary. Classify findings as `technical_gate_issue`, `plain_reader_issue`, or `style_preference`, and report plain-reader coverage separately from automated scans.
 
-Flag sentences that are technically valid but fail ordinary comprehension because they contain noun chains, unexplained abstractions, multiple denominators, compressed procedural history, source-code/configuration language, or a conclusion whose subject is unclear. Prefer a short explicit clause over a compressed label, but preserve every denominator, hedge, limitation, and evidence boundary. Abstracts and conclusions receive an extra pass: they summarize the scientific claim, not the audit log or implementation diary.
+For framing sections (**Abstract, Introduction, Contributions, Discussion, Conclusion**), enforce a **Macro-to-Micro Conceptual Opening**: state problem, intuition, and scope in plain prose before formal notation, hyperparameters, or statistic dumps (`opening_front_loading` in [`scripts/academic_discourse_scan.py`](scripts/academic_discourse_scan.py) and [`references/contribution-statement-design.md`](references/contribution-statement-design.md)).
 
-For all framing sections (**Abstract, Introduction, Contributions, Discussion, Conclusion**), enforce a **Macro-to-Micro Conceptual Opening**: explain the problem, intuition, and scope in plain prose before introducing formal machinery; defer internal state notation, algorithmic hyperparameters, and table or test-statistic dumps to Model/Methods/Results (`opening_front_loading` in [`scripts/academic_discourse_scan.py`](scripts/academic_discourse_scan.py) and [`references/contribution-statement-design.md`](references/contribution-statement-design.md)); and do not repeat identical symbol/metric blocks across framing slots.
+1. **Rhetorical brief**: define language, discipline, genre, audience, section, purpose, question, length, and constraints.
+2. **Claim-evidence ledger**: separate facts, author positions, supported inferences, and `needs_source` items.
+3. **Discourse architecture**: arrange main claim, evidence, warrants, qualifications, counterpositions, and implications.
+4. **Paragraph design**: assign one rhetorical job and an **admissible subject** (never the document, project, file, or chat).
+5. **Draft**: write contemporary prose under [Academic Vietnamese standard](references/academic-vietnamese-standard.md) or [Academic English standard](references/academic-english-standard.md) from the claim ledger, never from build logs or trackers.
+6. **Adversarial review and automatic gate**: verify claim support and licensed connectives, run `python3 scripts/run_writing_gates.py <target> --genre <genre>`, and inspect framing, Methods, Results, Limitations, Future Work, and integrity sections manually ([Internal register gate](references/internal-register-gate.md)).
+7. **Revision and gate**: repair evidence, architecture, stance, register, syntax, and coherence before polish (never soften an internal-register hit), then re-run `scripts/run_writing_gates.py`.
 
-The audit output must distinguish:
-- `technical_gate_issue` — correctness, evidence, logic, or reproducibility defect;
-- `plain_reader_issue` — understandable only after specialist reconstruction;
-- `style_preference` — optional wording choice with no comprehension impact.
+Core references: [Composition workflow](references/composition-workflow.md), [Argument and evidence](references/argument-and-evidence.md), [Genre playbooks](references/genre-playbooks.md), [Deliverable playbooks](references/deliverable-playbooks.md) (slides, teaching materials, speaker notes, outlines, assessment items), [Administrative education document revision](references/administrative-education-revision.md) (school-administration locked-data and structural checks), and [Research genre blueprints](references/research-genre-blueprints.md) (empirical/computational blueprints where `Results` reports, `Discussion` interprets, and every quantitative claim carries denominator and uncertainty).
 
-Never claim that a manuscript was read “từng câu từng chữ” merely because automated scanners or a reviewer pass are clean. Report the plain-reader pass separately and state its coverage.
+For whole-manuscript compression, optimize for **minimal sufficient prose**: enforce section ownership, drop cross-section repetition, and keep every denominator, uncertainty statement, evidence boundary, and formula needed to prevent misreading. For short revision-oriented memos over an existing review, use [Review-to-revision memo compression](references/review-to-revision-memo-compression.md). For full peer-review-driven revision, use [Peer-review revision intake](references/peer-review-revision-intake.md), [Peer review to evidence-bound manuscript revision](references/peer-review-to-manuscript-revision.md), and [Dataset release swap](references/dataset-release-swap.md): build a comment-to-evidence matrix, verify review-file identity first, keep reviewer status out of publication prose, and read tracked DOCX copies in accepted view (`scripts/docx_accepted_view.py`) with language/zone-scoped bulk-replace guards (`academic-document-production`).
 
-
-1. **Rhetorical brief**: define target language, discipline, genre, audience, section, communicative purpose, central question, length, and constraints.
-2. **Claim-evidence ledger**: separate supplied facts, author positions, supported inferences, and claims that still need sources. Never render `needs_source` as established fact.
-3. **Discourse architecture**: arrange the main claim, supporting claims, evidence, warrants, qualifications, counterpositions, and implications according to the section's function.
-4. **Paragraph design**: assign each paragraph one dominant rhetorical job, a controlled sequence of moves, and an **admissible subject** (object of study, data, method, result, cited claim, or licensed inference). A paragraph whose planned subject is the document, the project, a file, or the drafting conversation is rejected at the plan stage.
-5. **Draft**: realize the architecture in contemporary academic prose in the target language, applying [Academic Vietnamese standard](references/academic-vietnamese-standard.md) (`Syntactic Realization and Clause Clarity`) or [Academic English standard](references/academic-english-standard.md), with stable terminology and calibrated stance. Draft from the claim ledger, not from a build log, audit sheet, chat, or task tracker.
-6. **Adversarial review and automatic gate**: test whether every empirical statement has support, every connective is licensed, each paragraph advances the argument, and no fluent sentence hides a logical gap. Run `python3 scripts/run_writing_gates.py <target> --genre <genre>`, then run manual syntactic-realization and internal-register checks (referent, permanence, outsider verifiability) on Abstracts, Methods, Results, Limitations, Future Work, and integrity subsections. See [Internal register gate](references/internal-register-gate.md).
-7. **Revision and gate**: repair evidence, architecture, stance, register, syntactic realization, and coherence before surface polish. An internal-register hit is not polishable: recast the subject or relocate the content. Softening is forbidden. Re-run `scripts/run_writing_gates.py` after final edits before delivery.
-
-Read [Composition workflow](references/composition-workflow.md), [Argument and evidence](references/argument-and-evidence.md), and [Genre playbooks](references/genre-playbooks.md) for substantial writing.
-
-For slides, teaching content, course materials, speaker notes, outlines, and
-assessment items, also read [Deliverable playbooks](references/deliverable-playbooks.md).
-For Vietnamese school-administration artifacts such as curriculum plans,
-appendices, and lesson plans, also read
-[Administrative education document revision](references/administrative-education-revision.md)
-for locked-data boundaries, row-derived consistency checks, structural resumption
-headings, and the correct UTF-8 scanner workflow.
-
-For empirical, computational, and engineering research, read
-[Research genre blueprints](references/research-genre-blueprints.md) before
-drafting. It selects a section order by evidence logic: systematic review,
-systematic mapping, design science, simulation study, controlled experiment,
-observational study, prediction model, protocol, and economic evaluation. Two
-invariants hold in every blueprint: `Results` reports while `Discussion`
-interprets, and every quantitative claim carries its denominator and uncertainty.
-
-When the author requests whole-manuscript compression, optimize for **minimal sufficient prose**, not merely a lower word count. Keep each section to its own job: Methods explains what was done and how; Results reports what was observed; Limitations states only the threats that change interpretation; Future Work states unresolved questions and feasible tests; Conclusion synthesizes rather than re-lists the paper. Remove repeated caveats, background, and results from sections that do not own them. Prefer one precise sentence over several defensive sentences, but never delete a denominator, uncertainty statement, evidence boundary, qualification, or formula needed to prevent a false reading. After compression, audit section ownership and cross-section repetition before surface polishing.
-Map each section's job before editing sentences; introduce notation by dependency
-and scientific purpose; preserve inferential and reproducibility details during
-compression; and validate both source structure and rendered pages. Keep progress
-updates concise and do not repeatedly announce the same next action.
-
-When the author supplies a manuscript plus an existing review and asks for a short
-revision-oriented review rather than a new referee report, use
-[Review-to-revision memo compression](references/review-to-revision-memo-compression.md).
-Treat the review as an action backlog: reconcile each concern against the manuscript,
-merge duplicates, retain only executable changes that can alter claims, methods,
-validation, reproducibility, or declarations, and state the three highest-impact
-priorities. Target the requested page/word budget on the first draft; do not make the
-user discover overlength through repeated export attempts. Keep the memo's language
-and recommendation calibrated to the evidence, and distinguish unavailable data from
-work that is merely proposed.
-
-When the request is to revise the manuscript itself from reviewer comments, use
-- [Peer-review revision intake](references/peer-review-revision-intake.md) — locate and title-verify the review artifact BEFORE editing. A manuscript-only zip is not a review; similarly named review files in the cache may belong to a different submission at the same venue.
-- [Peer review to evidence-bound manuscript revision](references/peer-review-to-manuscript-revision.md)
-- [Dataset release swap](references/dataset-release-swap.md)
-Build a comment-to-evidence matrix first; route each request as available, derivable,
-externally verifiable, requiring a new study, or author-only. Revise every propagation
-site, but keep submission tasks and reviewer-facing status out of publication prose:
-put them in a separate unresolved-action matrix. Never turn a requested experiment,
-expert assessment, release state, or rights declaration into an achieved result.
-
-When that revision is delivered directly as DOCX—especially as paired clean and
-Track Changes copies—also apply the DOCX manuscript revision and delivery gate (`academic-document-production`).
-Recover logical headings from OOXML rather than appearance alone, adjudicate scanner
-hits manually, generate both copies from one replacement map, and do not call the
-files final until package, content, office-smoke, render, and cross-copy checks pass.
-Read the delivered file back in its **accepted view** with
-[`scripts/docx_accepted_view.py`](scripts/docx_accepted_view.py) rather than through
-`Paragraph.text`: python-docx omits runs wrapped in `w:ins` and skips table cells
-entirely, so a correct tracked copy fails assertions its clean twin passes, and
-numbers living in tables vanish from word counts and bilingual parity checks.
-
-Three bulk-replace guards that this session proved necessary: (1) scope terminology
-replacements by language and zone — Vietnamese `metadata` → `siêu dữ liệu`/`thông tin nguồn` must not touch the English Abstract or code-adjacent `metadata` that is the defined term, and a second pass must not re-translate its own output (`source thông tin nguồn`); guard by paragraph language and by `w:lang`/`Abstract` zone. (2) Renumbering a caption (`Bảng 1a` → `Bảng 1`, then shift `Bảng 1`→`2` etc.) must also patch every in-text `Bảng X báo cáo` reference and relocate a detached `Ghi chú Bảng X` paragraph to immediately after its table — verify by paragraph index, not visual adjacency. (3) Reconcile any `loại N; A có điểm, B thiếu điểm` split against the section prose (`411 + 335 − 204 = 542`) so the table and the text present one consistent total. Global `str.replace` without these guards produced `phiên bản phiên bản checkpoint` (double prefix) and a misplaced note in the measured edit. See DOCX bulk-replace guard (`academic-document-production`).
-
-### Before accepting that a request needs a new study, search the project's artifacts
-
-`requires_new_study` is the most expensive classification in the matrix and the
-easiest to assign wrongly, because it is what the *manuscript* implies: a paper
-that says a quantity "was not reported" reads as a quantity that does not exist.
-Those are different claims. Not reported means absent from the write-up; the
-underlying per-item outputs are frequently still on disk, and a reviewer request
-that looked like a blocker becomes arithmetic.
-
-Measured: three demands that a round-2 review called unresolved — per-run
-valid/N-A/empty counts, 2×2 paired transition tables with clustered uncertainty,
-and cross-split duplication — were all computable from evaluation reports the
-project had written months earlier and never cited. The reviewer was right that
-the manuscript lacked them and wrong that the study did.
-
-Search before classifying, in this order, and note that the code answers a
-different question than the data:
-
-1. **Grep the reported numbers themselves** across the source trees. A headline
-   figure (`2172`, an accuracy, a count) appearing in a JSON or JSONL file locates
-   the artifact that produced the table faster than guessing directory names.
-2. **Read the evaluation script for what it writes, not what it prints.** A
-   harness that emits a `details` array of per-item records, or already counts
-   the exact diagnostic the reviewer wants (`na_predictions`, `empty_raw_output`),
-   settles feasibility immediately — even when no summary file survives.
-3. **Expect the artifacts to live in a different repository than the prose
-   cites.** A pipeline paper may cite the repo holding the *code* while the
-   per-item outputs sit under a sibling project directory. A repo that lacks the
-   results is not evidence the results were never produced.
-4. **Reconcile before using.** Recomputed values must match every number already
-   printed in the manuscript. Agreement on the published figures is what licenses
-   the new ones; a mismatch means the wrong artifact, not a paper error.
-
-Only after that search fails is `requires_new_study` correct — and then say which
-run or annotation would settle it, per the Future Work pattern.
-
-Two consequences that arrive with every such closure:
-
-- **Adding evidence to the body silently falsifies the summary in the other
-  language.** A limitation sentence in one abstract (`no clustered interval is
-  reported`) becomes false the moment the body gains that interval. Sweep both
-  abstracts, the conclusion, and every propagation site after each closure; the
-  language you did not edit is where the stale claim survives.
-- **A closure that adds a table adds a page.** Re-measure the rendered artifact
-  against the venue's verified limit and report the overage rather than silently
-  cutting evidence to absorb it. Ask the author which way to resolve it.
-
-### A dataset release swap invalidates every number in the manuscript
-
-When a superseding release replaces the dataset the manuscript reports — an
-audited subset, a cleaned re-issue, an author decision to "use the better copy
-and drop the version label" — treat every reported quantity as stale until
-recomputed. The six obligations, in order: classify the release relation by
-subset check on item ID plus field-level identity; find the per-item prediction
-ledgers before any `requires_new_study` call; validate the recomputation
-pipeline against the published old numbers to rounding; propagate to both
-abstracts, every table, in-text count, caption, limitation and conclusion, and
-regenerate data-derived figures in the same round; ship the recompute script as
-a citable artifact and report the dataset's own verification pass count rather
-than self-attesting integrity; on consolidation, drop version labels from
-user-facing artifacts and keep the superseded build reproducible from scripts.
-
-Worked recipe (subset-check code, ledger search order, claims that flip
-polarity, figure regeneration, card consolidation, making the repo public with
-anonymous verification, GitHub shallow-clone branch-consolidation traps,
-code-only LICENSE scoping, the data-availability statement, and OCR fallback for
-reading figures without vision tools):
-[Dataset release swap](references/dataset-release-swap.md).
-
-For legal scholarship, read [Legal research genres](references/legal-research-genres.md)
-before selecting a structure. Legal work has several distinct reasoning logics;
-doctrinal and normative articles have no empirical `Results` section, so IMRAD
-must not be imposed as a template.
+Before classifying a reviewer request as `requires_new_study`, search existing artifacts: grep reported headline numbers, inspect evaluation scripts for per-item records, check sibling repos, and reconcile recomputed totals against published values. Whenever new evidence enters the body, sweep both abstracts, Conclusion, and propagation sites so stale limitations do not survive; re-measure rendered pages when tables or figures are added. When a superseding dataset replaces the reported one, treat every number as stale until recomputed and validated to rounding, regenerate data-derived figures, ship the recompute script, and drop version labels from user-facing artifacts ([Dataset release swap](references/dataset-release-swap.md)). For legal scholarship, use [Legal research genres](references/legal-research-genres.md) rather than forcing IMRAD.
 
 ## Capability Routing
 
@@ -624,417 +491,30 @@ For revisions that change an abstract, results interpretation, or quantitative f
 
 ## From Project Artifacts to Scientific Prose
 
-Manuscripts drafted from a working repository tend to inherit the register of
-their sources. Build logs, QA checklists, audit spreadsheets, and task trackers
-answer *what state is the project in*, whereas a paper answers *what is now
-known and under what conditions*. Prose that silently keeps the first register
-reads as a progress report and invites desk rejection even when every number is
-correct.
-
-Apply the **progress-report test** to each sentence in Limitations, Future Work,
-Methods, and integrity subsections:
-
-> If the team did more work next week and this sentence changed, but the
-> scientific finding did not, the sentence is bookkeeping.
-
-Recast bookkeeping into the claim it bounds:
-
-| Artifact register | Scientific register |
-| --- | --- |
-| the annotator files have empty rating columns | label reliability is unquantified, so no inter-rater agreement is reported |
-| the domain field is a placeholder for all records | the dataset is not stratified by domain, so per-domain performance cannot be analyzed |
-| automatic scores hit the maximum in several reports | the automatic scorer saturates and loses discriminative power |
-| N candidates full-match, M partial, K semantic | the recovery mechanism operates at three anchor-precision levels, and recovered context is content-equivalent rather than verbatim |
-| next steps are X, Y, Z | the open problems are X, Y, Z, each stated as a question with a testable design |
-
-Four further rules:
-
-1. **Internal QA is a premise, not a result.** Checksum matches, ID-collision
-   counts, and file-integrity checks belong in a subsection that states *why*
-   consistency is a precondition for the measurement, not as findings.
-2. **Report reconciliation notes as design consequences.** A mismatch between
-   two counts is worth one sentence explaining the mechanism that produces it,
-   not a paragraph of arithmetic.
-3. **Limitations name the affected inference.** Every limitation must say which
-   conclusion weakens and by how much scope. A limitation without a consequence
-   is `ceremonial_limitation`.
-4. **Future work states problems, not tasks.** Each item needs the open
-   question, why current evidence cannot settle it, and a feasible design.
-   "Obtain expert review" is a task; "establish a human reference set to
-   estimate convergence between automatic and expert cognitive labels" is a
-   research problem.
-
-Keep every operational number that a reader needs to audit the work. The target
-is a change of register, not a loss of verifiability.
-
-### When a figure and the prose disagree, the implementation adjudicates
-
-A mismatch between a figure label and the body text has two possible causes, and the
-plausible one is often wrong. Observed: a pipeline figure named a vision-language model that
-the corresponding Methods subsection never mentioned. The natural reading — "the figure
-overstates, correct the figure" — was backwards. Reading the pipeline source showed the model
-genuinely runs in that stage, so the *prose* was incomplete and the figure was right.
-
-Before editing either artifact, check the implementation, config, or run log that both are
-supposed to describe. State which one you read. Deleting a correct figure label to match an
-incomplete paragraph removes a real method component from the record, and it is
-unrecoverable once the figure is regenerated.
-
-Corollary for revision passes: a summary section inherits errors from the body silently. When
-a body paragraph explains that two counts have different denominators but the abstract states
-them adjacently without that qualification, the abstract is asserting something the body
-denies. Re-read every summary claim against the section it compresses, in both language
-versions.
-
-A register leak is never confined to one section. In the measured case it appeared at **eight
-sites** — Limitations, two Methods subsections, an integrity subsection, and the Conclusion —
-because every place the draft touched an artifact inherited that artifact's unit of analysis.
-When the user flags one such sentence, sweep the whole manuscript before replying.
-
-Two structural consequences that came with the same sweep: **separate ethics/intended-use from
-Limitations** (rights scope is a normative statement, not a validity bound), and **order the
-tail as** Hạn chế → Đạo đức và phạm vi sử dụng → Hướng nghiên cứu → Kết luận, since the
-conclusion cannot precede the open problems it does not resolve.
-
-Expect a side effect: rewriting an artifact-register Methods paragraph forces a read of the
-actual implementation, which is where undocumented stages surface. In the source session it
-revealed a VLM stage present in the code and in Figure 1 but absent from the prose — the
-earlier draft had planned to "fix the figure" instead. Register cleanup and evidence
-verification are one pass, because an artifact-register sentence is usually one nobody traced
-back to the system.
-
-See `references/artifact-register-to-scientific-register.md` for the eight-site defect table,
-the future-work rewrite pattern (question → why current evidence cannot settle it → feasible
-design), and what must be preserved rather than deleted.
+Working repositories leak build-log register into drafts. Apply the **progress-report test** to Methods, Limitations, Future Work, and integrity subsections: if next week's work changes the sentence without changing the scientific finding, it is bookkeeping — recast it into the claim or scope it bounds. Treat internal QA as a premise (not a result), state reconciliation mismatches as design consequences, tie every limitation to its affected inference, and write Future Work as research problems (open question + why current evidence cannot settle it + feasible design) rather than tasks. When a figure and prose disagree, inspect the implementation/config before editing either artifact, and sweep all summary sections in both languages after fixing any leak. Full eight-site defect table and rewrite patterns: [Artifact register to scientific register](references/artifact-register-to-scientific-register.md).
 
 ## Self-Narration and Config Dump
 
-Two register leaks sit one level below `operational_log_prose`. That failure
-imports the register of a build log; these import the register of the author's own
-**drafting notes** and of the **source code**. A manuscript can be numerically
-correct, inside its page cap, and clean on every automated gate while still
-reading as notes-to-self.
+Taxonomy codes: `self_reminder_prose`, `defensive_disclaimer_stack`, `config_dump_prose`, `generated_artifact_drift`, `meta_prose`.
 
-Taxonomy codes: `self_reminder_prose`, `defensive_disclaimer_stack`,
-`config_dump_prose`, `generated_artifact_drift`, `meta_prose`.
+- **Self-reminder prose & disclaimer stacks:** Delete outline imperatives (`cần nêu rõ`, *it should be noted*) while keeping their scope; replace stacked negations (`chỉ…`, `không chứng minh…`) with one positive bounded claim.
+- **Config dump prose:** Report values with disciplinary role labels before tool identifiers, grouped by pipeline stage, localized under [Terminology Localization](#terminology-localization); check exporters when removed strings reappear, and diff hand-edited artifacts before regenerating.
+- **Meta-prose (`meta_prose`):** Remove sentences whose sole function is narrating document layout or signposting (`Phần này mô tả…`, `Bảng dưới đây…`, `Như đã đề cập…`). Keep inline `\ref{}` inside substantive claims.
+- **Section content contracts:** Enforce one question per section (Introduction: gap/aim/contributions; Related Work: synthesized prior art; Methods: reproducible design + *why*; Results: observations only; Discussion: interpretation/comparison; Limitations: validity bounds; Conclusion: synthesis). Separate disclaimers from Contributions, integrate every float in prose, and define task families/formats explicitly before use.
 
-**Self-reminder prose** is the draft instructing itself: `cần nêu rõ`, `cần nêu
-thẳng`, `cần được diễn giải thận trọng`, `được nêu dưới đây`, *it should be noted
-that*. The outline's imperative survived into the prose. Delete the instruction,
-keep its result — but keep the scope it carried, or the repair becomes an overclaim
-in the opposite direction.
-
-Its twin appears wherever the author fears overclaiming: a stack of `chỉ …`,
-`không chứng minh …`, `không bảo đảm …` in adjacent sentences. Each is licensed
-alone; stacked, the finding vanishes under self-defence. Convert *deny the strong
-claim* into *state the bounded claim*, and let one boundary sentence carry the
-scope.
-
-**Config dump prose** copies parameters from a config file with their identifier
-form intact: `seed`, `backend`, `qa_id`, bare `vLLM`, `top-$p$ 0,9`, `512 token`.
-Reproducibility needs the values, never the variable names. Keep every number,
-name the role before the identifier (`thư viện suy luận vLLM`, `giá trị khởi tạo
-ngẫu nhiên`), and group parameters by pipeline stage so each stage's sentence says
-what it does before how it is configured. Whether the surrounding term is itself
-translated is a terminology decision, not a local one; the rendering depends on the
-discipline.
-
-A config dump usually leaves untranslated source-language terms behind it, because
-both defects come from drafting in the language the work was done in. Repair them in
-one pass, under [Terminology Localization](#terminology-localization) rather than
-ad hoc.
-
-Two pipeline traps travel with this cleanup. An element that survives in the
-rendered artifact after removal from source is hardcoded in the exporter — grep
-the converter before editing the source a second time. And when the user returns
-a hand-edited artifact, diff it against your last build and back-port every
-change before regenerating, or the next build erases their work silently.
-Structural moves are the ones a naive reading loses: a block relocated from the
-end of the paper to the front reads as unrelated churn.
-
-See [Self-narration and config dump](references/self-narration-and-config-dump.md)
-for the full substitution tables and the artifact-regeneration protocol, and
-[Internal register gate](references/internal-register-gate.md) for the four-mode
-control, the quantitative thresholds, and the scan.
-
-### Meta-prose: layout narration and cross-reference signposting
-
-A third register leak sits between self-reminder and config dump: sentences that
-narrate the **document structure** rather than the research. They tell the reader
-what the paper is about to do, what it has already done, or where to find
-something — information the section heading, table caption, or figure placement
-already conveys. Code `meta_prose`.
-
-| Meta-prose | Why it fails | Fix |
-| --- | --- | --- |
-| Phần này mô tả từng giai đoạn cùng lý do thiết kế; các con số cụ thể được báo cáo ở Mục 4. | Section heading "Phương pháp" already says this; the forward reference is navigation, not content. | Delete entirely. The heading does the work. |
-| Các hạn chế này được thảo luận ở Mục 5. | Reader in the Conclusion already knows limitations exist; pointing to another section is a table-of-contents sentence. | State the limitation directly or omit if already covered. |
-| Bảng dưới đây tóm tắt kết quả. | Caption already says what the table contains. | Delete; let `\ref{}` inside a substantive sentence carry the reference. |
-| Như đã đề cập ở phần trước, … | Backward reference adding no new information. | Restate the fact (if needed) or delete the clause. |
-| Chúng tôi sẽ trình bày chi tiết ở mục sau. | Future-tense promise about the document, not the research. | Delete; present it when you get there. |
-| Mục này tập trung vào … / Đoạn này phân tích … | Subject is the text, not the world. | Rewrite with the research entity as subject. |
-
-**Diagnostic test** (heading-substitution): if deleting the sentence leaves the
-reader with exactly the same information from the section heading, table caption,
-or figure caption alone, the sentence is meta-prose. Cross-references embedded
-*inside* substantive claims (`đoạn trích nguồn đúng làm tăng độ chính xác
-8,14–20,93 đpt (Bảng~\ref{tab:acc})`) are evidence anchoring, not meta-prose.
-The problem is sentences whose **primary function** is navigation.
-
-**Vietnamese-specific patterns.** Vietnamese academic prose inherits
-meta-narration habits from thesis-writing conventions (`luận văn`) where chapter
-introductions routinely announce their own contents. These do not transfer to
-journal articles. Watch especially for: `Phần này / Mục này / Đoạn này` + verb
-of description; `được trình bày / được mô tả / được báo cáo` + location
-reference; `như đã nêu / như đã đề cập` + backward reference; `sẽ được / sẽ
-trình bày` + forward promise. None is wrong in isolation; the failure is using
-them as paragraph openers or closers where structure already communicates the
-same information.
-
-### Reader-perspective layout awareness
-
-Before drafting any manuscript, establish the target venue's expected section
-structure and the **content contract** of each section. Writing without this map
-produces content in the wrong section and meta-prose compensating for unclear
-structure.
-
-**Content contracts by section:**
-
-| Section | Owns | Does NOT own |
-| --- | --- | --- |
-| Introduction | Gap, aim, contributions, scope | Detailed numbers, disclaimers, methodology |
-| Related Work | Prior art, positioning, gaps this work fills | Self-criticism, detailed comparison tables |
-| Methods | What was done, why each choice was made, how to reproduce | Result counts, outcome statistics |
-| Results | Data, tables, figures, statistical tests | Interpretation, implications, limitations |
-| Discussion | Interpretation, comparison with prior work, implications | New data, new tables |
-| Limitations | Scope boundaries, threats to validity, reproducibility gaps | Restatement of results, future work |
-| Conclusion | Synthesis of what was achieved, practical scope | New claims, detailed caveats, apologies |
-
-**Six principles:**
-
-1. **Each section answers one question.** If a paragraph answers a question
-   belonging to another section, move it. Do not add a forward/backward
-   reference to compensate.
-2. **Disclaimers belong in Limitations, not in Contributions.** Stating what
-   the work does *not* achieve inside the contribution list undermines the
-   contribution before the reader evaluates it.
-3. **Methods explain *why*, not just *what*.** Every design choice needs its
-   rationale. "We removed degenerate stems" is incomplete; "because a topic
-   label without an interrogative clause cannot be evaluated as correct or
-   incorrect" tells the reader why the step exists.
-4. **Results report; Discussion interprets.** A Results subsection should not
-   explain why a finding matters; a Discussion subsection should not introduce
-   new measurements.
-5. **Subsections need sufficient mass.** A subsection with fewer than ~3
-   paragraphs of substantive content should be merged into its parent.
-6. **Related Work is prose, not a catalogue.** Group related works by theme
-   in flowing paragraphs; avoid one-subsection-per-theme unless each carries
-   substantial analytical content.
-7. **Every float is referenced in running text.** Each figure and table must
-   be named (`Hình~\ref{}`, `Bảng~\ref{}`, `Figure~\ref{}`) inside a
-   substantive sentence. A float no sentence points to reads as content the
-   authors forgot to integrate.
-8. **Concepts and task formats get definitions, not parenthetical glosses.**
-   When the argument rests on a taxonomy (Bloom levels, annotation
-   categories), define each used level in prose with its authority citation —
-   not inline (`Nhớ (tái hiện)`). Same for the task format: name the task
-   *family* (question–answering) and the instantiated *format* (four-option
-   multiple choice, exactly one key) separately, define the format once, then
-   use the terms consistently; using a family term as if it implied the format
-   invites a reviewer challenge. A claim that a level or method is *unsuitable*
-   for a format is an empirical claim needing evidence; absent evidence,
-   recast as scope ("the remaining levels require separate item design and
-   adjudication and are left to future work"), never as a suitability
-   judgment.
-
-**Pre-draft checklist** (run before writing the first sentence):
-
-1. Identify the target venue and retrieve its author guidelines.
-2. Map expected sections to the content contracts above.
-3. For each section, list the claims/evidence it must carry.
-4. Verify no claim is assigned to two sections (redundancy) or zero (orphan).
-5. Draft from this map, not from accumulated notes.
+Full substitution tables and regeneration protocol: [Self-narration and config dump](references/self-narration-and-config-dump.md) and [Internal register gate](references/internal-register-gate.md).
 
 ## Journal-Template Authenticity Gate
 
-When a user requires an official journal template and forbids creating or substituting one:
-
-1. Identify the exact target journal and section. A university-wide, legacy, or sibling-section template is not equivalent.
-2. Retrieve the template only from a journal-controlled source. Record the official URL, filename, retrieval date, and SHA-256.
-3. Compare it with a recent published article from the same target section: page size, columns, margins, body font, front matter, abstracts, and reference presentation.
-4. If the target section publishes formatting rules but no downloadable template, do **not** fill a template from another section or recreate one. Deliver the verified manuscript source plus a concrete blocker; ask for the exact official template or authorized access.
-5. Once the exact template is available, modify it in place and visually verify the rendered output before calling it submission-ready.
-6. **A derived notes file is not template authority.** Before honouring any numeric limit — page cap, figure dimensions, word cap, font size — quote it from the template text or from a measured published article in the same section. A limit that appears only in your own summary file is a `fabricated_constraint` until re-derived. Never delete, shrink, or cut manuscript content to satisfy an unverified limit.
-7. **A recommended page range is not a submission ceiling, and the two are printed separately.** Conference CFPs commonly state a target range and, in a different clause, an absolute maximum with a stated consequence for exceeding the range. Measured on a real CFP: `12–15 pages including figures, tables, and references` and, separately, `Submissions exceeding the standard length may incur extra page charges, up to an absolute maximum of 25 pages`. A 17-page manuscript is therefore **over the range but valid** — the consequence is a page charge, not a desk reject. Read the venue's own text for what over-length actually costs (charges, demotion to a poster/short track, or rejection) and report that consequence; never assume content must be cut. Cutting two pages of real results to satisfy a soft range destroys evidence to obey a rule the venue did not impose — the same class of damage as inventing the limit in item 6.
-8. **An aggregator CFP can disagree with the official site without being wrong.** The same venue appeared on a CFP aggregator with a venue city that seemed to contradict the official domain's country. Both were true: the organizing department sat in one country and the conference city in another. Resolve apparent contradictions by reading the official page rather than by choosing a side from snippets; and fetch the venue's own sub-pages (`index`, `dates`, `submit`, `scope`) instead of a single landing page, because length limits live on the submission-guidelines page while deadlines live on the dates page.
-
-This gate prevents a plausible-looking but noncompliant submission artifact, and it prevents the opposite failure: mutilating a compliant manuscript to obey a rule that was never imposed.
-
-9. **Retrieve the venue's rules from the venue, and read its back-catalogue as
-   related work.** Author guidelines, citation style, word caps, and section
-   structure live on the journal's own sub-pages; fetch each one rather than
-   inferring a house style from the discipline. A journal that publishes a
-   separate citation-guide document (often a linked PDF) has requirements that
-   contradict the generic style it names — one measured case mandated Chicago
-   Notes–Bibliography while separately forbidding `ibid.`/`op. cit.`/`sđd`, which
-   no generic Chicago summary would tell you.
-   Independently: the target journal's archive **is** the related-work source
-   with the highest acceptance value, because it shows the editor a submission
-   that engages the venue's own conversation. Enumerate the archive
-   systematically (issue list → per-issue tables of contents → per-article
-   metadata) rather than searching for a few titles, then cite the on-topic
-   papers found there. Do this in the first research pass, not as a late
-   addition — retrofitting a related-work section after the manuscript is at its
-   word cap forces a second full compression cycle.
-
-10. **A word cap "including footnotes and references" is three budgets.** Measure
-   body, footnote definitions, and bibliography separately in the delivered
-   artifact, and treat only the body as compressible. See
-   Venue constraint budget (`academic-document-production`) for the
-   measurement procedure, the citation-style verification order, and the
-   archive-enumeration recipe;
-   [`scripts/docx_journal_build.py`](scripts/docx_journal_build.py) builds a
-   compliant DOCX from Markdown and prints the three-bucket count plus every
-   declared format constraint, so compliance is measured rather than asserted.
-   For HUL journal submissions with a decoy form template and orphan
-   `Hình`/`Bảng` captions, see HUL template decoy and caption orphan fix (`academic-document-production`).
-
-11. **A same-folder `template.docx` can be a decoy.** Measured HUL case:
-    `template.docx` (12K) was only the author-declaration form
-    (`Phiếu khai báo`), while the real manuscript frame was
-    `ban_thao_TQA_nganh_luat_theo_the_le.docx` (30K, 135 paras, 7 tables).
-    Decide by evidence, not filename: page size (`11906x16838` = A4 vs
-    `10772x15307`), margins (`1417/1134/1134/1134`), style set
-    (`Heading1/2/3, FirstParagraph, BodyText, Compact, Bibliography` vs bare
-    `Normal`), and `word/footnotes.xml` presence (6 footnotes = Chicago
-    Notes-Bibliography). Copy `sectPr` + style set from the proven frame;
-    never build on the decoy.
-12. **Orphan `Hình`/`Bảng` captions are a layout defect, not a prose defect.**
-    Both the HUL frame and a draft can show `keepNext` without `keepLines` /
-    `widowControl`, so the caption stands alone. Fix as one keep-together
-    block: caption `keepNext=true + keepLines=true + widowControl=true`,
-    followed table/image `keepLines=true`; re-embed legacy `w:pict`/`v:shape`
-    figures as `wp:inline` with a real `blip` embed so they cannot drift to
-    another page. Verify by body-order walk (caption index immediately before
-    its table/image), not by visual skim. See
-    HUL template decoy and caption orphan fix (`academic-document-production`).
-
-### A verified cap still has to be budgeted before drafting
-
-Once a limit is verified (items 6–8), read its **scope**, then cost the incompressible
-citation machinery and budget prose backwards from what remains. A cap of "10,000 words
-including footnotes and references" was measured to be a **7,540-word prose allowance**
-once 60 Chicago notes, 37 bibliography entries, and 4 tables were counted.
-
-Two rules that prevent an entire session of convergence passes:
-
-1. **Count in the delivered artifact's model, not the source.** Markdown `\S+` inflates
-   (table pipes, footnote markers) while naive body extraction skips table cells.
-   Measured divergence on one manuscript: 9,999 in Markdown vs **10,138** inside the
-   built `.docx`.
-2. **If a compression pass yields under ~100 words, the method is wrong.** Stop nibbling
-   sentences and cut rhetorical redundancy structurally. In the measured case nine passes
-   crawled 11,647 → 9,999 and one pass moved *up* (11,173 → 11,211).
-
-See Word-cap budget compliance (`academic-document-production`) for the
-budget formula, the citation-density trade-off, the build+verify script contract, the
-pandoc/python-docx pitfalls (missing `Table Grid` style, footnote survival checks), and
-the source-retrieval notes.
-
-## Target-Venue Citation Grounding
-
-Two rules govern the reference list of a paper aimed at a named venue.
-
-**A resolving DOI is not a verified citation.** Verification means the metadata
-returned by Crossref *matches the work you intend to cite* — author, year, title,
-journal. A DOI assembled from a remembered pattern can return HTTP 200 for a
-**different real paper**, which is worse than a 404 because it looks confirmed:
-measured in this session, three constructed DOIs failed this way (two resolved to
-unrelated articles, one 404'd) and were dropped rather than guessed again.
-Search for the work first, take the DOI from the result, then re-resolve it and
-compare titles. Separate `verified` from `inferred` in your own notes and never
-promote an inferred entry silently.
-
-**Mine the target venue's back catalogue.** A submission to a specific journal
-should cite that journal's own relevant prior work — it demonstrates fit with the
-stated scope, and reviewers are often those authors. For an OJS-based journal
-(`/index.php/<code>/issue/archive`), walk the archive pages, then each issue's
-table of contents, then each article page to extract authors, issue, year, and
-starting page; many Vietnamese and regional journals expose full metadata this
-way while having no DOI. Filter titles by the paper's domain terms rather than
-reading every entry: in the measured session this reduced 348 articles across 26
-issues to 8 directly citable works on legal-education pedagogy. Cite them under
-the venue's own style for a no-DOI source (stable URL plus access date), and pair
-them with international sources so the review is not parochial.
-
-When the user asks to focus the literature on a discipline or on the target
-institution, that instruction governs which of the four strands in
-[Legal research genres](references/legal-research-genres.md) and the domain
-profiles gets the most coverage — reweight the review, do not merely append.
+When a venue requires an official template: (1) retrieve it only from a journal-controlled source for the exact target section, recording URL, date, and SHA-256; (2) compare against a recent published article from that section and never substitute a sibling or decoy form (`template.docx`); (3) verify numeric limits from official venue text (distinguishing recommended ranges from hard ceilings and checking all sub-pages) rather than derived notes; (4) read the venue's back catalogue as related work during the first pass; and (5) keep captions attached to tables/images and re-embed drifting legacy figures. Detailed DOCX/HUL checks, decoy fingerprints, and archive-enumeration recipes live in `academic-document-production` (`scripts/docx_journal_build.py`).
 
 ## Venue Word Budget Is Allocated Before Drafting, Not Trimmed Afterwards
 
-A stated word limit is a **budget to allocate**, not a target to approach by
-shortening. Two facts decide the whole workflow, and both are invisible if you
-draft first and measure later.
+Read what a stated limit includes (footnotes and references often consume 20–30% of the budget), subtract apparatus cost first, and measure the **rendered artifact** (`scripts/verify_journal_docx.py`) rather than Markdown source counts. When over budget by more than ~3%, rewrite subsections to explicit allocations instead of nibbling sentences; never silently delete limitations, denominators, hedges, or verified citations ([Whole-manuscript structural revision](references/manuscript-structural-revision.md)). Detailed cost tables live in `academic-document-production`.
 
-**First, read what the limit includes.** Venues commonly write the limit as
-*including footnotes and the reference list*, and in a footnote-citation style
-(Chicago Notes–Bibliography, OSCOLA) that apparatus is not a rounding error — it
-was **2,600 of 10,000 words** in the measured case, i.e. 26% of the budget spent
-before a sentence of argument exists. A required minimum reference count
-(`≥10 works`) is therefore simultaneously a **word cost**, and adding sources to
-strengthen a literature review *shrinks* the space available to discuss them.
-Compute `apparatus ≈ sources × (full note + short notes + bibliography entry)`
-and subtract it from the ceiling **first**; the remainder is the prose budget.
-
-**Second, measure the rendered artifact, not the source.** Source-level and
-DOCX-level counts disagree on identical content — measured: 9,999 in Markdown
-against 10,138 in the built DOCX — because table delimiters are not words but
-rendered cell text is, and footnote markers vanish while footnote bodies count.
-The editor measures the DOCX. So do you, with
-[`scripts/verify_journal_docx.py`](scripts/verify_journal_docx.py), which reports
-main / table / footnote words as separate buckets so an overage is attributable.
-
-**Never close a budget gap by iterative nibbling.** Shortening phrases one
-section at a time is the failure mode this section exists to prevent: in the
-measured session it took ~15 passes to travel 11,569 → 10,000, and **one pass
-moved the count up** (11,173 → 11,211) because tightening prose reliably adds
-words while it improves it. Each pass costs a full re-measure and, on a
-LaTeX/DOCX target, a full rebuild. When over budget by more than ~3%, rewrite
-whole subsections to a per-section word allocation instead. Compression is a
-*planning* operation.
-
-Do not let a budget overage silently delete evidence. Cutting a limitation, a
-denominator, a hedge, or a verified citation to save words is a claim-integrity
-failure, not a formatting decision — see the preservation list in
-[Whole-manuscript structural revision](references/manuscript-structural-revision.md)
-§4. If the content genuinely cannot fit, say so and ask, rather than quietly
-shipping a thinner argument.
-
-Full procedure, worked numbers, and the citation-apparatus cost table:
-Word budget and rendered-artifact compliance (`academic-document-production`).
 ## Page Budget Is Measured in Points, Not Words
 
-A page ceiling behaves nothing like a word ceiling: shortening prose until the
-count fits **does not work for pages**, because each removal only reflows text
-into the same number of lines. Measure before cutting, or the cutting is theatre.
-
-Lock a numeric invariant before any compression pass — the distinct set of numeric
-tokens across all prose files, re-checked after every batch so `baseline − now`
-stays empty. Word count may move freely; evidence may not. Then rank levers by
-what they actually free: captions first, then cross-section duplication (keep each
-number at one site and cross-reference it), then typography that changes no content
-(`microtype` protrusion/expansion only), and prose last. `\looseness=-1` and
-shortening already-full pages both failed in measurement — do not retry them blind.
-
-Never buy a page by deleting what a reviewer asked for; stop at the floor and
-report the measured ceiling instead. Moving material to an appendix does not
-reduce total page count of the same PDF — say which rule applies rather than
-promising a saving that will not arrive.
-
-Measurement scripts, the legibility floor for scaled TikZ figures, and the worked
-15→16 page case: Page-budget compression (`academic-document-production`).
+Lock a distinct numeric invariant across all prose files before compressing. Shortening text on already-full pages causes reflow rather than freeing a page; prioritize captions, cross-section duplication, and non-content typography (`microtype`) before prose, and never delete reviewer-required evidence. Full procedure and figure legibility ceiling live in `academic-document-production`.
 
 ## Evidence-bound full-manuscript audit
 
@@ -1295,14 +775,10 @@ re-scan to zero, page-count invariant) live in
 Two references sit outside the manuscript pipeline and are easy to miss, because
 nothing in §1–§8 sends you to them:
 
-- **Literary and comparative prose** —
-  [Vietnamese prose about literature](references/vietnamese-literary-prose.md)
-  owns Vietnamese prose *about* literature: sentence tests, voice tests, calques
-  from English criticism, `và` chains, the *tertium comparationis*, hedge
-  discipline, punctuation as structural commitment, and the false positives
-  specific to the genre (the colon scan must be judged against a density, not
-  against zero). Load it whenever the object of study is a literary work rather
-  than a dataset.
+- **Literary and comparative prose** — moved to the standalone `literary-prose`
+  skill (Track A: close reading and comparative literature; Track B: classical
+  philology / Hán Nôm and intellectual history). Route literary manuscripts there
+  rather than applying empirical rules from this skill.
 - **Contribution statements** —
   [Contribution statement design](references/contribution-statement-design.md)
   owns the "ba đóng góp" paragraph: one or two sentences per contribution, a
