@@ -178,3 +178,11 @@ jobs:
           python3 tools/literary-prose/scripts/public_hygiene_check.py
           python3 -m py_compile tools/literary-prose/scripts/*.py tools/literary-prose/tests/*.py
           python3 -m unittest discover -s tools/literary-prose/tests -v
+
+      - name: Validate philosophical-prose
+        # Static literal paths only; no ${{ }} expressions, no attacker-controlled
+        # input reaches a shell. Same pattern as the steps above.
+        run: |
+          python3 tools/philosophical-prose/scripts/public_hygiene_check.py
+          python3 -m py_compile tools/philosophical-prose/scripts/*.py tools/philosophical-prose/tests/*.py
+          python3 -m unittest discover -s tools/philosophical-prose/tests -v
