@@ -19,6 +19,12 @@
 - A protected table/figure may remain untranslated due to PDF rules; report this as a partial result.
 - For long papers, profile the complete abstract/introduction plus representative methods/results/discussion segments before locking the glossary.
 
+## Bilingual Outputs & Extraction Safeguards (VI-Translate v0.4+)
+
+- **Bilingual verification copies (`--bilingual side-by-side|alternating|layers`):** optionally emit `*-vi-dual.pdf` alongside the translated PDF without altering the primary translated file. Prefer `layers` (toggleable **Original** layer in Acrobat/Reader, Foxit, and Firefox) when auditing formulas, tables, citations, and epistemic stance directly against the source.
+- **Numeric-only segments, mixed plot labels & multiline table cells:** skip purely numeric segments from machine translation so decimal notation (for example `0.62`) is never silently converted to `0,62`; keep multiline table-cell line breaks and mixed figure/plot labels intact.
+- **Partial completion accounting:** when a PDF exports successfully with remaining untranslated segments, record it as a **partial completion** with an explicit warning and exact untranslated segment count — never report it as a clean full translation.
+
 ## Prompt
 
 ```text

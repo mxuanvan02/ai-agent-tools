@@ -608,6 +608,24 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("13 capability examples", result.stdout)
         self.assertIn("150 rejected mutations", result.stdout)
 
+    def test_upstream_humanizer_v5_guards_and_unique_registry_ids(self) -> None:
+        ai_tax = (ROOT / "references/ai-pattern-taxonomy.md").read_text(encoding="utf-8")
+        self.assertIn("| 36 |", ai_tax)
+        self.assertIn("weak alone", ai_tax)
+        self.assertIn("Post-rewrite self-audit", ai_tax)
+        self.assertIn("explicitly rejects that change", ai_tax)
+        self.assertIn("Deliberate divergence from upstream humanizer v4+", ai_tax)
+
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "validate_skill_mod", ROOT / "scripts/validate_skill.py"
+        )
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.check_unique_ids("| 1 | a |\n| 2 | b |\n", r"^\| (\d+) \|", "rows")
+        with self.assertRaises(SystemExit):
+            mod.check_unique_ids("| 1 | a |\n| 1 | b |\n", r"^\| (\d+) \|", "rows")
 
     def test_skill_md_stays_under_the_platform_character_ceiling(self) -> None:
         """The platform rejects an oversized SKILL.md, and nothing else in the repository checked.

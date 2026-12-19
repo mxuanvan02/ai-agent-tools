@@ -3,7 +3,7 @@ name: academic-document-production
 description: Use for page/word budgets, DOCX, LaTeX, journal templates.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Academic Document Production

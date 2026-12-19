@@ -31,6 +31,10 @@ A later layer may never repair itself by damaging an earlier one. Removing a pat
 
 Every row names the blocking or major failure that an unguarded edit would cause. Those codes come from [Quality rubric](quality-rubric.md), [Writing failure taxonomy](writing-failure-taxonomy.md), and [Cross-language transfer taxonomy](cross-language-transfer-taxonomy.md). The gate that already governs writing and translation also governs humanizing; this table adds no separate enforcement path.
 
+### Single-signal caution (`weak alone`)
+
+A lone weak stylistic tell in natural human academic prose is not enough to trigger a rewrite. Intervene only when two independent signals co-occur in the same passage or when a blocking, fabrication, or chatbot-residue defect is present. Leaving an ordinary passage untouched is better than over-editing a scholar's natural voice.
+
 ## Content patterns
 
 | # | Pattern | Verdict | Academic exception | Risk if unguarded |
@@ -142,9 +146,21 @@ Before returning a humanized academic text, compare the modality of every conseq
 
 **§25 detail.** Cut `hứa hẹn nhiều triển vọng trong tương lai`. Keep `Kết quả này giới hạn ở nhóm bệnh nhân ngoại trú và cần được kiểm chứng trên cỡ mẫu lớn hơn`, which is a warranted `research_need`.
 
+## Reply and context patterns
+
+| # | Pattern | Verdict | Academic exception | Risk if unguarded |
+| --- | --- | --- | --- | --- |
+| 36 | Re-explaining what the reader already knows | `guard` | standalone articles need full framing; applies to reviewer responses, collaborator briefings, and thread replies | `context_loss` |
+
+**§36 detail.** In rebuttals, collaborator briefings, and follow-up replies, lead directly with the decision, verdict, or new finding rather than rehearsing background the reader just supplied. Keep verbatim reviewer quotations, evidence anchors, and anything that could alter the reader's decision or next action.
+
+## Deliberate divergence from upstream humanizer v4+
+
+Upstream `blader/humanizer` v4.0+ reversed its earlier no-invention rule to permit adding unstated background facts for concreteness. **`academic-prose` explicitly rejects that change.** In scholarly discourse, adding an unstated fact without a supplied source is evidence fabrication. Keep strict `no-invention` enforcement: simplify, ask, or mark `needs_source` rather than supplying background details from memory.
+
 ## Language-specific registries
 
-The 35 patterns above are language-neutral in structure but their watched-word lists are English. Use the paired registries:
+The 36 patterns above are language-neutral in structure but their watched-word lists are English. Use the paired registries:
 
 - [Vietnamese AI pattern registry](ai-pattern-vietnamese.md) for Vietnamese watched words, calques, and false positives.
 - [Academic English standard](academic-english-standard.md) for English register, hedging inventory, and style-guide handling.
@@ -158,5 +174,6 @@ The 35 patterns above are language-neutral in structure but their watched-word l
 5. Locked terminology is unchanged and no ornamental synonym was introduced.
 6. Declared style-guide and output-format conventions are intact.
 7. Where the author supplied a writing sample, its rhythm and punctuation habits were followed instead of the default rules.
+8. **Post-rewrite self-audit (anti-over-correction):** inspect the *edited* text itself to verify the rewrite did not introduce staged dramatic fragments, generic one-line moral closers after examples or numbers, or repetitive paragraph architectures (`same move in the same order`).
 
 A humanized academic text that fails any of these is a regression, not a rewrite.
