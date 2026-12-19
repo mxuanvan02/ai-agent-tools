@@ -27,6 +27,10 @@ jobs:
           (cd scripts && python3 test_process_logic_scan.py)
           (cd scripts && python3 test_vi_ai_pattern_scan.py)
           (cd scripts && python3 test_run_writing_gates.py)
+          (cd scripts && python3 test_academic_discourse_scan.py)
+          (cd scripts && python3 test_consistency_audit.py)
+          (cd scripts && python3 test_ooxml_text.py)
+          (cd scripts && python3 test_veracity_protestation_scan.py)
 
       - name: Validate academic-prose hygiene
         run: |

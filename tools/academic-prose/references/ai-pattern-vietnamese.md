@@ -112,7 +112,7 @@ Vietnamese equivalent of §7, sourced from English generation. These are grammat
 
 Also watch: `sự` and `việc` stacked across a clause (`việc thực hiện sự đánh giá quá trình cải thiện chất lượng`), pervasive `được`/`bị` with no discourse reason, and long prenominal modifier chains copied from English noun stacks.
 
-**When the subject is literature, this table is incomplete.** English literary criticism has its own idiom, and translating it yields calques absent from the list above (`nằm ở chỗ` rendering *lies in the fact that*, `đóng gói` for *packages*, `cái đứng` for *that standing*, `ở tầng sâu nhất` for *at the deepest level*). Those, plus the long-`và`-chain repair, the tertium comparationis requirement, and the literary hedge inventory, are in [Vietnamese prose about literature and comparison](vietnamese-literary-prose.md). Load it whenever the deliverable is Vietnamese prose about literature rather than data.
+**When the subject is literature, route away from this table.** Literary studies, comparative criticism, classical philology (Hán Nôm), and intellectual history use the standalone `literary-prose` skill, which handles literary diction, cadence, *tertium comparationis*, and interpretive hedges separately from data-oriented scientific manuscripts.
 
 ## 5. Ornamental synonym cycling
 

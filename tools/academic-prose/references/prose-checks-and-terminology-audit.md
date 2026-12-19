@@ -29,13 +29,11 @@ on the **built PDF's text layer** — a stale build hides all of them.
 
 Two references sit outside the manuscript pipeline and are easy to miss:
 
-- **Literary and comparative prose** — `references/vietnamese-literary-prose.md`
-  owns Vietnamese prose *about* literature: calques from English literary
-  criticism, `và` chains, stating the *tertium comparationis*, hedge discipline
-  in literary claims, evidence of institutional acts, and the false positives
-  specific to this genre (e.g. the colon scan must be judged against a density,
-  not against zero). It is not a variant of the manuscript rules — load it
-  whenever the object of study is a literary work rather than a dataset.
+- **Literary and comparative prose** — handled by the standalone `literary-prose`
+  skill (separate from `academic-prose` so humanities cadence, classical
+  philology, and interpretive hedging stay isolated from empirical manuscript rules).
+  Route to `literary-prose` whenever the object of study is a literary work or
+  classical commentary tradition rather than a dataset or empirical system.
 - **Contribution statements** — `references/contribution-statement-design.md`
   owns the "ba đóng góp" paragraph: one or two sentences per contribution, a
   number plus the price paid, never claiming impossibility for the layer the
