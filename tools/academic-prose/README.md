@@ -148,7 +148,7 @@ Khi đóng góp một quy tắc mới, hãy nêu rõ ngành, thể loại, ngữ
 | [Agent Skills](https://github.com/agentskills/agentskills) | Chuẩn đóng gói và tích hợp dựa trên `SKILL.md`, gồm quy ước để môi trường tương thích khám phá và sử dụng skill |
 | [Vercel Skills](https://github.com/vercel-labs/skills) | Trình quản lý Skills và cú pháp cài đặt `npx skills add` được dùng trong hướng dẫn cài đặt |
 | [VI-Translate](https://github.com/breslee1707/VI-Translate) | Quy trình bàn giao dịch PDF, bảo toàn thành phần và tái dựng tài liệu trong lớp phối hợp PDF |
-| [Humanizer](https://github.com/blader/humanizer) | 35 pattern nhận diện văn phong do máy tạo, được chuyển thành lớp humanize có guardrail học thuật và hỗ trợ tiếng Việt |
+| [Humanizer](https://github.com/blader/humanizer) | 36 pattern nhận diện văn phong do máy tạo (kèm nhóm hành vi `v5`, cờ `weak alone`, mẫu #36 chống lặp ngữ cảnh), được chuyển thành lớp humanize có guardrail học thuật, giữ nghiêm nguyên tắc `no-invention` / `needs_source` và hỗ trợ tiếng Việt |
 
 ## Giấy phép
 

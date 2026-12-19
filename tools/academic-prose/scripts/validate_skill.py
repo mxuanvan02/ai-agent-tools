@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+from collections import Counter
 import json
 import re
 import subprocess
@@ -116,6 +117,14 @@ def read(relative_path: str) -> str:
     return (ROOT / relative_path).read_text(encoding="utf-8")
 
 
+def check_unique_ids(text: str, pattern: str, label: str) -> None:
+    """Fail if any numbered row or taxonomy code appears more than once."""
+    counts = Counter(re.findall(pattern, text, re.MULTILINE))
+    dups = sorted(key for key, count in counts.items() if count > 1)
+    if dups:
+        raise SystemExit(f"duplicate {label}: " + ", ".join(dups))
+
+
 def validate_humanize_cases(
     defined_errors: set[str], blocking_errors: set[str]
 ) -> int:
@@ -136,8 +145,8 @@ def validate_humanize_cases(
             raise SystemExit(f"humanize eval line {number} is not a synthetic humanize case")
         if record.get("language") not in LANGUAGES:
             raise SystemExit(f"humanize eval line {number} needs language vi or en")
-        if not isinstance(record.get("pattern"), int) or not 1 <= record["pattern"] <= 35:
-            raise SystemExit(f"humanize eval line {number} needs a pattern number from 1 to 35")
+        if not isinstance(record.get("pattern"), int) or not 1 <= record["pattern"] <= 36:
+            raise SystemExit(f"humanize eval line {number} needs a pattern number from 1 to 36")
         if record.get("verdict") not in VERDICTS:
             raise SystemExit(f"humanize eval line {number} uses an unknown verdict")
         for field in ("source", "expected_output", "expected_errors", "minimum_decision"):
@@ -230,6 +239,9 @@ def main() -> int:
     if not writing_cases:
         raise SystemExit("writing eval set is empty")
     move_registry = read("references/rhetorical-moves.md")
+    check_unique_ids(ai_taxonomy, r"^\| (\d+) \|", "ai-pattern-taxonomy row numbers")
+    check_unique_ids(failure_registry, r"^\| `([a-z][a-z0-9_]+)` \|", "writing-failure-taxonomy codes")
+    check_unique_ids(move_registry, r"^\| `([a-z][a-z0-9_]+)` \|", "rhetorical-moves codes")
     allowed_moves = set(re.findall(r"^\| `([a-z][a-z0-9_]+)` \|", move_registry, re.MULTILINE))
     allowed_failures = set(
         re.findall(r"^\| `([a-z][a-z0-9_]+)` \|", failure_registry, re.MULTILINE)
