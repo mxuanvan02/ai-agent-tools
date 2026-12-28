@@ -205,6 +205,20 @@ def main():
     for m in re.finditer(r"\b(B\u00e0i b\u00e1o|Nghi\u00ean c\u1ee9u n\u00e0y|M\u1ee5c n\u00e0y|Ph\u1ea7n n\u00e0y)", body):
         print("   ..." + body[max(0, m.start() - 60):m.start() + 80].replace("\n", " ") + "...")
 
+    # 11. non-citation prose parentheticals (report only; catches stacked side-notes)
+    body_no_math = re.sub(r"\$\([^$]*\)\$", "", body)
+    all_parens = re.findall(r"\([^()\n]{2,}\)", body_no_math)
+    stat_pat = re.compile(r"^(?:p\b|p_|KTC\b|CI\b|Δ|\\Delta|n\s*=|N\s*=|m\s*=|B\s*=|[+-]?\d|α|κ|π)")
+    non_stat_parens = [x for x in all_parens if not stat_pat.match(x.strip("() $"))]
+    heavy_paras = sum(
+        1 for p in pp
+        if len(re.findall(r"\([^()\n]{2,}\)", re.sub(r"\$\([^$]*\)\$", "", p))) >= 4
+    )
+    print("\n[11] PARENTHETICALS (report only, excludes math tuples)")
+    line("total / rate", f"{len(all_parens)} / {len(all_parens) / n * 1000:.1f} per 1000", "")
+    line("non-stat candidates", str(len(non_stat_parens)), "fold counts/labels/notes into clauses")
+    line("paragraphs >=4 parens", str(heavy_paras), "REVIEW density" if heavy_paras else "clean")
+
     print("\n" + "=" * 78)
     if fails:
         print(f"HARD FAILURES: {', '.join(fails)}")

@@ -38,6 +38,7 @@ REQUIRED = (
     "references/reviewer-recomputation-gate.md",
     "references/revision-response-genres.md",
     "references/submission-integrity-declarations.md",
+    "references/stage-criteria-and-calibrated-style.md",
     "schemas/audit-record.schema.json",
     "schemas/glossary-entry.schema.json",
     "schemas/claim-ledger.schema.json",

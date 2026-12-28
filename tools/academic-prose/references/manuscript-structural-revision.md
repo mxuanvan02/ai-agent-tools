@@ -73,9 +73,9 @@ measured manuscript sat at 7.6k body + 1.4k footnotes + 1.1k bibliography, so
 "cut 800 words" meant cutting 10% of the body, not 8% of the document. Count in
 the delivered artifact (the DOCX/PDF), not the Markdown source — Markdown
 `\S+` counting inflates by treating table pipes and footnote markers as words,
-and deflates by missing content the converter generates. See
-[Venue constraint budget](venue-constraint-budget.md) for the three-bucket
-procedure and `scripts/docx_journal_build.py` for a re-runnable measurement.
+and deflates by missing content the converter generates. Delegate the
+three-bucket venue-constraint-budget procedure and re-runnable rendered-artifact
+word measurement to the companion `academic-document-production` skill.
 
 **Nudging past the target.** Rewriting a section to be shorter reliably makes it
 longer when the rewrite also sharpens an argument. One measured sequence moved

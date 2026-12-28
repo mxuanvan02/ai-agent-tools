@@ -2,13 +2,15 @@
 """Regression tests for safe DOCX text and logical-heading extraction."""
 from __future__ import annotations
 
+import io
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from ooxml_text import docx_paragraphs, read_text
+from ooxml_text import docx_paragraphs, main, read_text
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
@@ -85,6 +87,40 @@ class TestLogicalHeadings(unittest.TestCase):
             text = read_text(path, promote_labels=("Mã nguồn và dữ liệu.",))
         self.assertIn("# Mã nguồn và dữ liệu", text)
         self.assertIn("commit abc1234", text)
+
+
+class TestMainCli(unittest.TestCase):
+    def test_cli_extracts_docx_to_stdout_and_out_file(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            docx_path = Path(directory) / "sample.docx"
+            out_path = Path(directory) / "extracted.txt"
+            minimal_docx(docx_path, [("Kết quả chính.", None, False)])
+
+            stdout_buf = io.StringIO()
+            with redirect_stdout(stdout_buf):
+                rc_stdout = main([str(docx_path)])
+            self.assertEqual(rc_stdout, 0)
+            self.assertIn("Kết quả chính.", stdout_buf.getvalue())
+
+            rc_file = main([str(docx_path), "--out", str(out_path)])
+            self.assertEqual(rc_file, 0)
+            self.assertIn("Kết quả chính.", out_path.read_text(encoding="utf-8"))
+
+    def test_cli_returns_nonzero_on_empty_and_missing_files(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            empty_path = Path(directory) / "empty.txt"
+            empty_path.write_text("   \n", encoding="utf-8")
+            missing_path = Path(directory) / "missing.docx"
+
+            err_empty = io.StringIO()
+            with redirect_stderr(err_empty):
+                self.assertEqual(main([str(empty_path)]), 1)
+            self.assertIn("empty text", err_empty.getvalue())
+
+            err_missing = io.StringIO()
+            with redirect_stderr(err_missing):
+                self.assertEqual(main([str(missing_path)]), 2)
+            self.assertIn("file not found", err_missing.getvalue())
 
 
 if __name__ == "__main__":

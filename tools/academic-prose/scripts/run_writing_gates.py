@@ -64,6 +64,9 @@ MANUAL_PASS_CHECKLIST = [
     "Preposition and polysemy alignment: reserve `dưới` for physical position or causal force and resolve cross-discipline terms via `references/terminology-localization.md` §4.",
     "Proposition-density ceiling: split sentences cramming three or more independent claims or comparisons along natural analytical boundaries.",
     "Macro-to-micro framing: keep Abstract, Introduction, Contributions, and Conclusion conceptual—defer internal notation and table/p-value dumps to Model/Results and avoid repeating identical metric blocks across framing sections.",
+    "Vietnamese preposition and beneficiary order: check channel `qua` vs possessive `của`, explicit `đối với` / `cho trường hợp` vs `trên`/bare object on error/mitigation clauses, and `hỗ trợ [đối tượng] [hành động]` order.",
+    "Objectives capability and plain-reader scope: use `có khả năng + V` with explicit delivery form for built artifacts, unpack dense technical modifier stacks in opening/scope sections, and keep enumeration items at parallel referent granularity.",
+    "Three-way fidelity (`Claim <-> Code/Data <-> Primary Source`): verify borrowed theorems/policies against their original source assumptions and audit algorithm/metric branches by boundary invariants rather than trusting empirical plots alone.",
     "Uncaptured semantic checks: inspect hedge survival (no `stance_upgrade`), locked term identity (no `terminology_drift`), and quantitative bounds.",
 ]
 
