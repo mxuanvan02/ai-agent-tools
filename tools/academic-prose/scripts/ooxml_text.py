@@ -96,3 +96,29 @@ def read_text(path: Path, promote_labels: Iterable[str] = ()) -> str:
     if path.suffix.lower() == ".docx":
         return "\n\n".join(docx_paragraphs(path, promote_labels))
     return path.read_text(encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="Extract prose from DOCX OOXML or read text file.")
+    parser.add_argument("path", type=Path, help="Input .docx or text file path")
+    parser.add_argument("--out", type=Path, default=None, help="Optional output file (default: stdout)")
+    args = parser.parse_args(argv)
+    if not args.path.exists():
+        print(f"ERROR: file not found: {args.path}", file=sys.stderr)
+        return 2
+    text = read_text(args.path)
+    if not text.strip():
+        print(f"ERROR: extracted empty text from {args.path}", file=sys.stderr)
+        return 1
+    if args.out is not None:
+        args.out.write_text(text + "\n", encoding="utf-8")
+    else:
+        print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

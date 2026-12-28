@@ -44,6 +44,7 @@ class RepositoryContractTests(unittest.TestCase):
             "references/reviewer-recomputation-gate.md",
             "references/revision-response-genres.md",
             "references/submission-integrity-declarations.md",
+            "references/stage-criteria-and-calibrated-style.md",
             "schemas/audit-record.schema.json",
             "schemas/glossary-entry.schema.json",
             "schemas/claim-ledger.schema.json",
@@ -166,6 +167,7 @@ class RepositoryContractTests(unittest.TestCase):
             "references/quantitative-reporting-standard.md",
             "references/revision-response-genres.md",
             "references/submission-integrity-declarations.md",
+            "references/stage-criteria-and-calibrated-style.md",
         ):
             with self.subTest(reference=reference):
                 self.assertTrue((ROOT / reference).is_file())

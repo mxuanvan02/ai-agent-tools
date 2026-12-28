@@ -252,6 +252,16 @@ These principles exist because Vietnamese and English have different syntactic s
 
 **Run this gate on every `draft`, `translate`, and `revise` delivery in Vietnamese.** A clean gate is a partial verification only; combine with the AI-pattern scan and the plain-reader pass. The gate is a heuristic, not a parser: use judgment, not pattern matching.
 
+### Vietnamese Phrasing & Precision Checks
+
+Apply these five targeted checks during composition, revision, and plain-reader review of Vietnamese titles, openings, objectives, scope statements, and comparative prose:
+
+1. **Channel and target prepositions (`qua` vs `của`, `đối với` vs `trên` / bare object)**: use `qua` when naming the input, signal, or medium through which a procedure operates, reserving `của` strictly for possession or inherent attributes. When reporting error rates, false positives, mitigation, or effects applied to a category of items, insert an explicit target relation (`đối với`, `cho trường hợp`) instead of `trên` or a bare object that blurs the syntactic role.
+2. **Beneficiary–action word order**: with verbs such as `hỗ trợ`, `giúp`, or `tạo điều kiện`, place the beneficiary directly after the verb followed by the action (`hỗ trợ cộng đồng tra cứu hiệu quả`), not behind the action noun phrase.
+3. **Capability predicates and delivery form in objectives**: state what a built artifact or system can perform with `có khả năng + V` rather than bare attributive verbs that read as unconditional guarantees, and specify the concrete delivery form (for example, a standalone web page operating offline) when stating engineering or application objectives.
+4. **Unpack dense technical modifiers in openings and scope sections**: for cross-disciplinary reviewers, replace compressed jargon stacks (such as terse static/local shorthand) in titles, motivation, scope, and conclusions with plain operational phrasing stating what runs on the user's device without network access, while keeping formal technical terms inside Methods.
+5. **Parallel referent granularity in enumerations**: align items joined by `và` / `cũng như` at the same semantic level (for example, group portals and news websites rather than mixing institutional portals with individual articles unless the distinction is explicit).
+
 ## Protected Elements
 
 Whether a required foreign term is translated, kept, or glossed is decided by

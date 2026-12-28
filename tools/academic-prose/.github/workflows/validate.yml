@@ -36,3 +36,17 @@ jobs:
       - name: Vietnamese AI-pattern gate (bilingual)
         working-directory: scripts
         run: python3 test_vi_ai_pattern_scan.py
+
+      - name: Unified writing gates and auxiliary scanners
+        working-directory: scripts
+        run: |
+          python3 test_run_writing_gates.py
+          python3 test_academic_discourse_scan.py
+          python3 test_consistency_audit.py
+          python3 test_ooxml_text.py
+          python3 test_veracity_protestation_scan.py
+
+      - name: Public hygiene and syntax check
+        run: |
+          python3 scripts/public_hygiene_check.py
+          python3 -m py_compile scripts/*.py

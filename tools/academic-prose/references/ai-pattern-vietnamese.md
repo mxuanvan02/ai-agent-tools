@@ -109,6 +109,8 @@ Vietnamese equivalent of §7, sourced from English generation. These are grammat
 | `dưới (các) giả định / giả thiết / kịch bản / ràng buộc / thiết lập` | under [the] assumption / scenario / constraint / setting | `khi ...`, `với giả thiết ...`, `trong kịch bản ...`, `trong phạm vi ràng buộc ...`, `ở thiết lập ...` |
 | `vận hành / hoạt động / thử nghiệm / đánh giá / phân tích / mô phỏng dưới` + abstract frame | operate / evaluate under ... | `làm việc trong điều kiện ...`, `đánh giá trong kịch bản ...`, `chịu ràng buộc ...` |
 | stacked `sự` / `việc` / `quá trình` nominalizations (`việc thực hiện sự ...`, `sự X của việc Y`) | chained English nominalizations | restore an active verb and actor (`đánh giá ...`, `tần suất sử dụng tăng`) |
+| `Khung / Hệ thống / Phương pháp X cho + V` (nhất là ở tiêu đề) | Framework/Method X for V-ing | Đưa hành động hoặc đối tượng lên trước: `Tự động sinh ... bằng khung X kết hợp ...` |
+| viết tắt cụt / cụm nén trong văn xuôi (`đpt`, `tách chữ lặp`, `câu giải được`, `giải mù ảnh`) | telegraphic compression to hit word budget | Viết đầy đủ: `điểm phần trăm`, `tách bỏ phần chữ trùng lặp`, `câu hỏi giải được khi ẩn đầu vào phụ`, `tỷ lệ đúng khi ẩn hình` (chỉ giữ `đpt` trong ô bảng hẹp) |
 
 Also watch: `sự` and `việc` stacked across a clause (`việc thực hiện sự đánh giá quá trình cải thiện chất lượng`), pervasive `được`/`bị` with no discourse reason, and long prenominal modifier chains copied from English noun stacks.
 
@@ -166,7 +168,7 @@ When the author supplied a writing sample, the sample governs. Match its rhythm,
 
 The colon-split title (`Chủ đề lớn: Phụ đề thu hẹp`) is a high-signal machine tell in Vietnamese academic deliverables and is rejected outright by the author. It fails three ways at once: it substitutes punctuation for syntax, it repeats the head noun across both halves, and the subtitle is usually narrower than what the document actually argues.
 
-Repair by recasting into a single nominal phrase. A course-essay title built as `PHẦN MỀM NGUỒN MỞ TRONG KỶ NGUYÊN CHUỖI CUNG ỨNG PHẦN MỀM: GIẤY PHÉP, MÔ HÌNH PHÁT TRIỂN VÀ AN TOÀN CHUỖI CUNG ỨNG` becomes `GIẤY PHÉP, MÔ HÌNH PHÁT TRIỂN VÀ AN TOÀN CHUỖI CUNG ỨNG CỦA PHẦN MỀM MÃ NGUỒN MỞ` — same scope, one phrase, no repeated token, no colon.
+Repair by recasting into a single nominal phrase. A course-essay title built as `PHẦN MỀM NGUỒN MỞ TRONG KỶ NGUYÊN CHUỖI CUNG ỨNG PHẦN MỀM: GIẤY PHÉP, MÔ HÌNH PHÁT TRIỂN VÀ AN TOÀN CHUỖI CUNG ỨNG` becomes `GIẤY PHÉP, MÔ HÌNH PHÁT TRIỂN VÀ AN TOÀN CHUỖI CUNG ỨNG CỦA PHẦN MỀM MÃ NGUỒN MỞ` — same scope, one phrase, no repeated token, no colon. When removing a title colon, do not replace it with a calqued `"Khung X cho + V"` frame (`Framework X for V-ing`). Lead with the natural Vietnamese research action or object (`Tự động sinh ... bằng khung X kết hợp ...`).
 
 The rule extends to section headings. Table and figure captions are the licensed exception: `Bảng 1: Tên bảng` is the established Vietnamese house convention and appears in the author's own approved theses; `vi_ai_pattern_scan` flags caption colons as candidates — adjudicate them as licensed, do not rewrite. Apply it before delivery rather than after the author points it out, and re-run `vi_ai_pattern_scan` with URLs and DOIs stripped so citation strings do not hide the real colon density in prose.
 
@@ -253,3 +255,11 @@ pandoc "$SRC" -t native 2>/dev/null | grep -cE 'Str "\*\*?"'   # must be 0
 ```
 
 Calibrate on three variants before trusting the count: broken bold = 1, valid bold containing an escaped `\*` = 0, plain valid bold = 0. The usual cause is a space on the INNER edge (`** text **`), which fails flanking and leaves the pair as text.
+
+## 12. Parenthetical overload in Vietnamese prose
+
+Models translating dense English abstracts and results paragraphs pack counts, percentages, model names, configuration labels, and side-notes into parentheses `(…)`. In Vietnamese academic prose, stacked parentheses break reading flow and feel redundant even when every sentence passes grammar and calque scans.
+
+- **Licensed parentheses (keep):** APA citations `(Author, Year)`, first-use acronym expansions `(OCR)`, `(VLM)`, compact statistical test tuples `(p = 0,016)`, `(KTC 95% [a; b])`, and formal mathematical tuples.
+- **Redundant parentheses (fold into clauses):** inline counts/shares `($k/n$, $p\%$)`, standalone length notes `(trung vị N ký tự)`, named example lists `(ví dụ A, B, ...)`, configuration tags `(một chiều)`, `(hai chiều)`, and whole side clauses `(ẩn hoàn toàn chính văn)`.
+- **Guidance threshold:** Abstracts should carry at most `1–2` non-citation parentheticals (`0` numeric/unit parentheticals); body paragraphs should avoid `>= 3` non-citation, non-statistical parentheticals in the same paragraph.

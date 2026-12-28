@@ -3,7 +3,7 @@ name: academic-prose
 description: Think through, structure, write, translate, revise, humanize, and audit academic discourse in Vietnamese and English. Automatically use whenever content serves an academic, scientific, research, higher-education, or scholarly purpose, including prose, manuscripts, reports, slides, teaching content, course materials, speaker notes, assessment items, English-to-Vietnamese and Vietnamese-to-English translation, and removal of AI writing patterns from scholarly text. Do not use to invent evidence, search literature, validate methods, discover citations, or manipulate document layout.
 license: MIT
 metadata:
-  version: "4.1.0"
+  version: "4.2.0"
 ---
 
 # Academic Prose
@@ -60,6 +60,17 @@ Apply late surface polishing (`humanize`) strictly under this precedence order:
 `claim & evidence integrity -> terminology identity -> scientific stance & scope -> argument & discourse logic -> genre & template convention -> target-language naturalness -> AI-pattern removal -> surface polish`
 
 Six academic overrides govern `humanize`: (1) hedges are content — collapse stacks to one marker, never zero; (2) en dashes (`–`) in ranges, eponyms, and negative values survive; (3) genre-mandated moves are repaired, never deleted; (4) vague sources become `needs_source`, never silent cuts; (5) speculative gap-filling is blocked while stated evidence limits stay (deliberately rejecting upstream `humanizer` v4+ fact-invention); (6) style-guide conventions beat voice rules. Apply the **`weak alone`** threshold (do not over-edit natural prose on one minor tell) and run a post-rewrite self-check against staged fragments, moral closers, and repeated paragraph moves. In Vietnamese prose, avoid em dashes (`—`) as parenthetical syntax and avoid `Title: Subtitle` colon splits in titles and headings.
+
+### 2.6 Overview: Stage-by-Stage Criteria, Multi-Perspective Lenses & Calibrated Style
+Before implementing, drafting, or revising **any** stage of a manuscript, enforce four domain-agnostic pillars—**(1) proportional claim strength ("4/10 evidence written as 4/10")**, **(2) rigorous theory/math verified backward against original sources**, **(3) fair, boundary-explicit evidence**, and **(4) minimal, immaculate prose**—using the stage lenses below (full guide in [Stage criteria and calibrated style](references/stage-criteria-and-calibrated-style.md)):
+
+| Manuscript Stage | Required Perspectives | Core Criteria (Must Pass) |
+| --- | --- | --- |
+| **1. Framing, Title, Abstract & Intro** | Handling Editor; Broad Reader | Match claim strength 1-to-1 with evidence; open concisely from problem to contribution and boundary; no inflated headline claims. |
+| **2. Theory & Related Work** | Domain Specialist; Theoretical Referee | Synthesize by mechanism; verify every borrowed concept, assumption, and theorem directly against its original source; never inherit guarantees whose preconditions fail. |
+| **3. Formalization, Math & Methods** | Math / Method Referee; Reproducibility Auditor | Keep definitions, symbols, and proofs rigorous and self-consistent; audit algorithm/metric `if/else` branches by boundary invariants (never trust a converging plot alone); separate strict deductions from approximations or design choices; declare model/measurement boundaries upfront. |
+| **4. Results, Discussion & Conclusion** | Evidence Auditor; Handling Editor | Compare on shared denominators and fair conditions; state trade-offs, limits, and uncertainty honestly; trace every closing claim back to both theory and data; cut all prose fluff and table narration. |
+| **5. Peer Review & Revision (R&R)** | Independent Blind Referee; Handling Editor | Lock manuscript version/hash before checking; run the **three-way claim-ledger audit** (`Claim ↔ Code/Data ↔ Primary Source`) on every new or revised claim; verify critiques before conceding; retract or narrow unsupported claims cleanly; propagate changes across every section without leaking revision logs into clean text. |
 
 ## 3. Five-Phase Scientific Lifecycle
 
