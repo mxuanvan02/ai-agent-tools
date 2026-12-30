@@ -30,6 +30,9 @@ A curated monorepo of installable tools and skills for AI agents. Each tool is i
 | [`product-application-slide-deck`](tools/product-application-slide-deck/) | Build applied-product presentation decks for education competitions: 15-slide structure with real screenshots, speaker notes with video scripts, and highlight animations for demo videos. Validates slide count, element bounds, aspect ratios, and speaker notes | `tools/product-application-slide-deck/SKILL.md` |
 | [`latex-diff-and-revision-audit`](tools/latex-diff-and-revision-audit/) | Revised LaTeX manuscript workflow: additions-only yellow highlight PDF (`latexdiff` + `lualatex` + `lua-ul` with `Verbatim` restoration and body-only deletion stripping), AST prompt-to-source sync, and Vietnamese academic prose lint | `tools/latex-diff-and-revision-audit/SKILL.md` |
 | [`vietnamese-instructional-design`](tools/vietnamese-instructional-design/) | **Field: giáo dục.** Evidence-based instructional-design playbooks for Vietnamese upper-secondary teaching — 13 playbooks in 5 groups: memory and learning, assessment for learning, 2018 curriculum competency mapping, AI literacy, and teaching informatics. Every playbook carries a Crossref-verified DOI or a named legal document, states what changes for a 45-student / 45-minute lesson, is generated from one machine-readable asset with a drift check, and is covered by tests that prove each gate can fail | `tools/vietnamese-instructional-design/SKILL.md` |
+| [`us-marketplace-seo`](tools/us-marketplace-seo/) | **Field: e-commerce.** US Marketplace & E-Commerce SEO for Poshmark US, Vinted US, and TikTok Shop US: two-tier keyword discovery (Semrush MCP US with zero-cost Google US Autocomplete fallback), 29 IP-safe US niche SEO profiles, garment-aware hat vs. apparel separation, 4-surface TikTok Shop US SEO playbook, and fail-closed trademark/franchise filters | `tools/us-marketplace-seo/SKILL.md` |
+| [`authentic-resale-photography`](tools/authentic-resale-photography/) | **Field: e-commerce.** Home-seller smartphone photography & anti-industrial copy standard for Poshmark, Vinted, and Depop: five visual realism laws, single-spot color parity, Hoodie Drawstring Z-Order Gate, multi-account anti-link isolation, and mandatory `0 C2PA / 0 EXIF / 0 XMP` sanitization gate | `tools/authentic-resale-photography/SKILL.md` |
+| [`mmo-daily-autopilot`](tools/mmo-daily-autopilot/) | **Field: e-commerce.** Three-mode daily operations runbook (Daily Brief, Full Daily Build, Close Loop & Weekly Audit) orchestrating Poshmark, Vinted, and TikTok Shop US under fail-closed `GREEN/YELLOW/RED` account-health, inventory-oversell, and anti-link gates | `tools/mmo-daily-autopilot/SKILL.md` |
 
 ## Validation
 
@@ -99,6 +102,16 @@ python3 -m unittest discover -s tools/literary-prose/tests -v
 python3 tools/philosophical-prose/scripts/public_hygiene_check.py
 python3 -m py_compile tools/philosophical-prose/scripts/*.py tools/philosophical-prose/tests/*.py
 python3 -m unittest discover -s tools/philosophical-prose/tests -v
+# us-marketplace-seo, authentic-resale-photography, mmo-daily-autopilot: US e-commerce SEO, photography & daily ops
+python3 tools/us-marketplace-seo/scripts/public_hygiene_check.py
+python3 -m py_compile tools/us-marketplace-seo/scripts/*.py tools/us-marketplace-seo/tests/*.py
+python3 -m unittest discover -s tools/us-marketplace-seo/tests -v
+python3 tools/authentic-resale-photography/scripts/public_hygiene_check.py
+python3 -m py_compile tools/authentic-resale-photography/scripts/*.py tools/authentic-resale-photography/tests/*.py
+python3 -m unittest discover -s tools/authentic-resale-photography/tests -v
+python3 tools/mmo-daily-autopilot/scripts/public_hygiene_check.py
+python3 -m py_compile tools/mmo-daily-autopilot/scripts/*.py tools/mmo-daily-autopilot/tests/*.py
+python3 -m unittest discover -s tools/mmo-daily-autopilot/tests -v
 ```
 
 The PowerPoint integration does not vendor the upstream engines. Its installer fetches pinned upstream versions, applies a narrowly scoped MIT-compatible patch, installs only the pinned core generation dependencies, and excludes optional AGPL `PyMuPDF` by default.
