@@ -186,3 +186,27 @@ jobs:
           python3 tools/philosophical-prose/scripts/public_hygiene_check.py
           python3 -m py_compile tools/philosophical-prose/scripts/*.py tools/philosophical-prose/tests/*.py
           python3 -m unittest discover -s tools/philosophical-prose/tests -v
+
+      - name: Validate us-marketplace-seo
+        # Static literal paths only; no ${{ }} expressions, no attacker-controlled
+        # input reaches a shell. Same pattern as the steps above.
+        run: |
+          python3 tools/us-marketplace-seo/scripts/public_hygiene_check.py
+          python3 -m py_compile tools/us-marketplace-seo/scripts/*.py tools/us-marketplace-seo/tests/*.py
+          python3 -m unittest discover -s tools/us-marketplace-seo/tests -v
+
+      - name: Validate authentic-resale-photography
+        # Static literal paths only; no ${{ }} expressions, no attacker-controlled
+        # input reaches a shell. Same pattern as the steps above.
+        run: |
+          python3 tools/authentic-resale-photography/scripts/public_hygiene_check.py
+          python3 -m py_compile tools/authentic-resale-photography/scripts/*.py tools/authentic-resale-photography/tests/*.py
+          python3 -m unittest discover -s tools/authentic-resale-photography/tests -v
+
+      - name: Validate mmo-daily-autopilot
+        # Static literal paths only; no ${{ }} expressions, no attacker-controlled
+        # input reaches a shell. Same pattern as the steps above.
+        run: |
+          python3 tools/mmo-daily-autopilot/scripts/public_hygiene_check.py
+          python3 -m py_compile tools/mmo-daily-autopilot/scripts/*.py tools/mmo-daily-autopilot/tests/*.py
+          python3 -m unittest discover -s tools/mmo-daily-autopilot/tests -v
