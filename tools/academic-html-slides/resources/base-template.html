@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiêu đề Bài trình bày — Mẫu Beamer Học thuật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM: CLEAN ACADEMIC BEAMER (PURE-WHITE 1280x720)
+       ============================================================ */
+    :root {
+      --bg: #FFFFFF;
+      --ink: #111111;
+      --muted: #555555;
+      --border-soft: #E2E8F0;
+
+      --hue-blue: #00549F;
+      --hue-blue-bg: #EBF3FA;
+      --hue-orange: #F37021;
+      --hue-orange-bg: #FFF7ED;
+      --hue-red: #DC2626;
+      --hue-red-bg: #FEF2F2;
+      --hue-green: #047857;
+      --hue-green-bg: #ECFDF5;
+
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --hero-title: 42px;
+      --h2: 34px;
+      --h3: 22px;
+      --body: 21px;
+      --num-size: 23px;
+      --small: 16.5px;
+
+      --pad-x: 64px;
+      --gap-md: 18px;
+      --bar-height: 44px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: var(--font-sans); color: var(--ink); background: #F1F5F9;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #top-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--hue-blue), var(--hue-orange));
+      z-index: 95; transition: width 0.25s ease;
+    }
+
+    #stage-viewport {
+      position: fixed; top: 0; left: 0; right: 0; bottom: var(--bar-height);
+      display: flex; align-items: center; justify-content: center;
+      background: #F1F5F9; overflow: hidden;
+    }
+
+    body.is-fullscreen #stage-viewport { background: #FFFFFF; }
+
+    #deck {
+      width: 1280px; height: 720px; position: relative; background: #FFFFFF;
+      overflow: hidden; transform-origin: center center;
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.12); flex-shrink: 0;
+    }
+
+    body.is-fullscreen #deck { box-shadow: none; }
+
+    .slide {
+      position: absolute; inset: 0; width: 1280px; height: 720px;
+      overflow: hidden; display: flex; flex-direction: column;
+      background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+
+    .slide.active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 2; }
+
+    /* HEADER BEAMER */
+    .beamer-header {
+      flex-shrink: 0; height: 74px; padding: 12px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      border-bottom: 4px solid var(--hue-orange); background: #FFFFFF;
+    }
+    .hdr-logo { height: 48px; width: auto; object-fit: contain; display: block; }
+    .hdr-org {
+      font-size: 14px; font-weight: 500; color: var(--muted);
+      letter-spacing: 0.03em; text-align: center; text-transform: uppercase;
+    }
+
+    .slide-body {
+      flex: 1; min-height: 0; overflow: hidden; padding: 26px 64px 28px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .frame-content {
+      flex: 1; min-height: 0; display: flex; flex-direction: column;
+      justify-content: center; gap: 18px;
+    }
+    .frame-content.toc-content { justify-content: flex-start; padding-top: 28px; }
+
+    h2.frame-title {
+      margin: 0; font-size: var(--h2); font-weight: 800; color: var(--hue-blue);
+      line-height: 1.2; letter-spacing: -0.01em;
+    }
+    .frame-title-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.65rem;
+    }
+    .sub-lead { margin: 0; font-size: var(--body); color: var(--muted); line-height: 1.42; }
+
+    /* LISTS & BADGES */
+    .num-list { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .num-list.toc-list { gap: 26px; }
+    .num-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      font-size: var(--num-size); line-height: 1.38; color: var(--hue-blue); font-weight: 500;
+    }
+    .num-list.toc-list .num-item { font-size: 25px; gap: 18px; }
+    .num-item.ink { color: var(--ink); font-size: var(--body); font-weight: 400; }
+    .num-item.faded { opacity: 0.25; }
+    .num-badge {
+      flex-shrink: 0; min-width: 32px; height: 32px; padding: 0 7px; border-radius: 999px;
+      background: var(--hue-blue); color: #FFFFFF; font-size: 16px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+
+    /* GRIDS & BLOCKS */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    .b-block { border-radius: 8px; overflow: hidden; background: var(--hue-blue-bg); display: flex; flex-direction: column; }
+    .b-block.orange { background: var(--hue-orange-bg); }
+    .b-block.red { background: var(--hue-red-bg); }
+    .b-block.green { background: var(--hue-green-bg); }
+    .b-block-head {
+      background: var(--hue-blue); color: #FFFFFF; padding: 10px 20px; font-size: var(--h3); font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .b-block.orange .b-block-head { background: var(--hue-orange); }
+    .b-block.red .b-block-head { background: var(--hue-red); }
+    .b-block.green .b-block-head { background: var(--hue-green); }
+    .b-block-body { padding: 15px 20px; font-size: var(--body); line-height: 1.45; color: var(--ink); }
+
+    .qa-card {
+      background: #F8FAFC; border: 1.5px solid #E2E8F0; border-top: 4px solid var(--hue-blue);
+      border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+      transition: opacity 0.22s ease;
+    }
+    .qa-card.orange { border-top-color: var(--hue-orange); }
+    .qa-card.green { border-top-color: var(--hue-green); }
+    .qa-card.dimmed { opacity: 0.14; }
+
+    /* BOOKTABS TABLE & IRON-RULE ZERO-LEAK STEP-HIDDEN */
+    table.booktabs {
+      width: 100%; border-collapse: collapse; font-size: 18px;
+      border-top: 2.2px solid #111111; border-bottom: 2.2px solid #111111; background: #FFFFFF;
+    }
+    table.booktabs thead th {
+      border-bottom: 1.4px solid #111111; padding: 10px 14px; text-align: left; font-weight: 800; color: var(--ink);
+    }
+    table.booktabs tbody td {
+      padding: 10px 14px; text-align: left; vertical-align: top; line-height: 1.38; border-bottom: 1px solid #EEF2F6;
+    }
+    table.booktabs tbody tr:last-child td { border-bottom: none; }
+    table.booktabs tbody tr.row-hole { background: var(--hue-red-bg); }
+    table.booktabs tbody tr.row-good { background: var(--hue-green-bg); }
+
+    tr.step-hidden td.step-ans,
+    tr.step-hidden td.step-ans * {
+      color: transparent !important;
+      background: transparent !important;
+      border-color: transparent !important;
+      user-select: none;
+    }
+    tr.step-hidden td.step-ans { position: relative; }
+    tr.step-hidden td.step-ans::after {
+      content: "—";
+      color: #94A3B8 !important;
+      position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%);
+    }
+
+    /* REVEAL & BUTTONS */
+    .act-btn {
+      appearance: none; border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--hue-blue);
+      font-family: var(--font-sans); font-size: var(--small); font-weight: 600;
+      padding: 0.34rem 0.78rem; border-radius: 6px; cursor: pointer;
+    }
+    .act-btn:hover { background: var(--hue-blue-bg); border-color: var(--hue-blue); }
+    .act-btn.primary { background: var(--hue-blue); border-color: var(--hue-blue); color: #FFFFFF; }
+    .act-btn.primary:hover { background: #003F7A; }
+
+    .beat-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .beat-hidden.beat-shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .beat-collapse { display: none; }
+    .beat-collapse.beat-shown { display: block; }
+    .hidden-block { display: none; }
+    .hidden-block.open { display: block; }
+
+    /* COVER SLIDE */
+    .cover-wrap {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px 64px; gap: 18px;
+    }
+    .cover-rule { width: 880px; height: 4px; background: var(--hue-orange); border: none; margin: 4px 0; }
+    .cover-kicker { font-size: 24px; font-weight: 800; color: var(--hue-blue); text-transform: uppercase; letter-spacing: 0.02em; }
+    .cover-title { margin: 0; max-width: 1060px; font-size: var(--hero-title); font-weight: 800; color: var(--ink); text-transform: uppercase; line-height: 1.18; }
+    .cover-sub { font-size: 23px; color: var(--hue-orange); font-weight: 600; }
+    .cover-date { font-size: 16px; color: var(--muted); margin-top: 6px; }
+
+    /* PRESENTER BAR, NOTES, TOC */
+    #presenter-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar-height);
+      background: rgba(255, 255, 255, 0.96); border-top: 1px solid var(--border-soft); color: #334155;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; gap: 0.5rem;
+      z-index: 80; font-size: 0.82rem;
+    }
+    .bar-group { display: flex; align-items: center; gap: 0.35rem; }
+    .bar-btn {
+      appearance: none; border: 1px solid #CBD5E1; background: #FFFFFF; color: #1E293B;
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
+      padding: 0.25rem 0.55rem; border-radius: 5px; cursor: pointer; white-space: nowrap;
+    }
+    .bar-btn:hover { background: #F1F5F9; border-color: #94A3B8; }
+    .bar-btn.active { background: var(--hue-blue); color: #FFFFFF; border-color: var(--hue-blue); }
+    .bar-btn.timer-on { background: var(--hue-green); color: #FFFFFF; border-color: var(--hue-green); }
+    .bar-btn.timer-warn { background: var(--hue-red); color: #FFFFFF; border-color: var(--hue-red); }
+    .timer-readout {
+      font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; padding: 0.16rem 0.5rem;
+      background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 5px; color: var(--hue-blue); min-width: 58px; text-align: center;
+    }
+    .slide-counter { font-family: var(--font-mono); font-weight: 700; color: var(--muted); padding: 0 0.3rem; }
+    .step-pill {
+      font-size: 12.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: var(--hue-orange-bg); color: #C2410C; border: 1px solid #FDBA74; display: none;
+    }
+    .step-pill.visible { display: inline-block; }
+
+    #notes-drawer {
+      position: fixed; top: 0; right: 0; bottom: var(--bar-height); width: min(430px, 92vw);
+      background: #FFFFFF; color: var(--ink); border-left: 3px solid var(--hue-blue); z-index: 85;
+      transform: translateX(100%); transition: transform 0.22s ease; display: flex; flex-direction: column;
+    }
+    #notes-drawer.open { transform: translateX(0); box-shadow: -8px 0 24px rgba(15, 23, 42, 0.15); }
+    .drawer-head { padding: 0.75rem 1rem; border-bottom: 2px solid var(--hue-orange); display: flex; align-items: center; justify-content: space-between; font-weight: 800; color: var(--hue-blue); }
+    .drawer-body { padding: 0.9rem 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48; }
+    .n-sec { background: var(--hue-blue-bg); border-left: 4px solid var(--hue-blue); border-radius: 6px; padding: 0.65rem 0.8rem; }
+    .n-sec.warn { background: var(--hue-orange-bg); border-left-color: var(--hue-orange); }
+    .n-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--hue-blue); margin-bottom: 0.25rem; }
+    .n-sec.warn .n-label { color: #C2410C; }
+
+    #toc-modal { position: fixed; inset: 0; bottom: var(--bar-height); background: rgba(15, 23, 42, 0.55); z-index: 84; display: none; align-items: center; justify-content: center; padding: 1.2rem; }
+    #toc-modal.open { display: flex; }
+    .toc-panel { background: #FFFFFF; border-radius: 10px; width: min(980px, 95vw); max-height: 82vh; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #CBD5E1; }
+    .toc-head { background: var(--hue-blue); color: #FFFFFF; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; font-weight: 800; border-bottom: 3px solid var(--hue-orange); }
+    .toc-grid { padding: 0.9rem; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; }
+    .toc-item { appearance: none; text-align: left; border: 1px solid #CBD5E1; background: #F8FAFC; border-radius: 6px; padding: 0.45rem 0.65rem; cursor: pointer; font-family: var(--font-sans); display: flex; flex-direction: column; gap: 0.15rem; }
+    .toc-item.current { border-color: var(--hue-blue); background: var(--hue-blue); color: #FFFFFF; }
+    .toc-item .ti-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; opacity: 0.78; }
+    .toc-item .ti-title { font-size: 0.82rem; font-weight: 700; line-height: 1.25; }
+  </style>
+</head>
+<body>
+  <div id="top-progress"></div>
+
+  <main id="stage-viewport">
+    <div id="deck">
+
+      <!-- SLIDE 01: BÌA -->
+      <section class="slide active" data-title="Trang bìa" data-act="Mở đầu">
+        <div class="cover-wrap">
+          <svg class="hdr-logo" style="height:82px;" viewBox="0 0 80 80" aria-label="Biểu trưng học thuật">
+            <circle cx="40" cy="40" r="36" fill="#EBF3FA" stroke="#00549F" stroke-width="4"/>
+            <path d="M24 44 L40 24 L56 44 L40 56 Z" fill="#00549F"/>
+            <circle cx="40" cy="40" r="6" fill="#F37021"/>
+          </svg>
+          <hr class="cover-rule" />
+          <div class="cover-kicker">CHUYÊN ĐỀ / BÀI GIẢNG HỌC THUẬT</div>
+          <h1 class="cover-title">TIÊU ĐỀ BÀI TRÌNH BÀY MẪU THEO CHUẨN BEAMER TRẮNG SÁNG</h1>
+          <div class="cover-sub">Đơn vị / Khoa / Viện Nghiên cứu — Trường Đại học</div>
+          <div class="cover-date">Năm học 2026–2027 · Bấm phím mũi tên → để đi từng nhịp</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 02: NỘI DUNG TRÌNH BÀY (TỔNG QUAN — SÁNG ĐẦY ĐỦ TẤT CẢ CÁC PHẦN) -->
+      <section class="slide" data-title="Nội dung trình bày (Tổng quan)" data-act="Tổng quan">
+        <header class="beamer-header">
+          <svg class="hdr-logo" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><circle cx="30" cy="30" r="8" fill="#F37021"/></svg>
+          <span class="hdr-org">TÊN ĐƠN VỊ — KHOA / VIỆN NGHIÊN CỨU</span>
+          <svg class="hdr-logo" viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" rx="10" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><path d="M20 38 L30 20 L40 38 Z" fill="#00549F"/></svg>
+        </header>
+        <div class="slide-body">
+          <h2 class="frame-title">Nội dung trình bày</h2>
+          <div class="frame-content toc-content">
+            <ul class="num-list toc-list">
+              <li class="num-item"><span class="num-badge">1</span><span>Đặt vấn đề từ tình huống thực tiễn</span></li>
+              <li class="num-item"><span class="num-badge">2</span><span>Phân tích bằng chứng và khung tiêu chí đánh giá</span></li>
+              <li class="num-item"><span class="num-badge">3</span><span>Thảo luận phản biện và kết luận trọng tâm</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 03: CHUYỂN MỤC PHẦN 1 (SÁNG PHẦN 1, MỜ CÁC PHẦN CÒN LẠI) -->
+      <section class="slide" data-title="Nội dung · Phần 1" data-act="Phần 1">
+        <header class="beamer-header">
+          <svg class="hdr-logo" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><circle cx="30" cy="30" r="8" fill="#F37021"/></svg>
+          <span class="hdr-org">TÊN ĐƠN VỊ — KHOA / VIỆN NGHIÊN CỨU</span>
+          <svg class="hdr-logo" viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" rx="10" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><path d="M20 38 L30 20 L40 38 Z" fill="#00549F"/></svg>
+        </header>
+        <div class="slide-body">
+          <h2 class="frame-title">Nội dung trình bày</h2>
+          <div class="frame-content toc-content">
+            <ul class="num-list toc-list">
+              <li class="num-item"><span class="num-badge">1</span><span>Đặt vấn đề từ tình huống thực tiễn</span></li>
+              <li class="num-item faded"><span class="num-badge">2</span><span>Phân tích bằng chứng và khung tiêu chí đánh giá</span></li>
+              <li class="num-item faded"><span class="num-badge">3</span><span>Thảo luận phản biện và kết luận trọng tâm</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 03: TÌNH HUỐNG MỞ ĐẦU (3 NHỊP) -->
+      <section class="slide" data-title="1. Tình huống mở đầu" data-act="1. Mở đầu">
+        <header class="beamer-header">
+          <svg class="hdr-logo" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><circle cx="30" cy="30" r="8" fill="#F37021"/></svg>
+          <span class="hdr-org">TÊN ĐƠN VỊ — KHOA / VIỆN NGHIÊN CỨU</span>
+          <svg class="hdr-logo" viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" rx="10" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><path d="M20 38 L30 20 L40 38 Z" fill="#00549F"/></svg>
+        </header>
+        <div class="slide-body">
+          <div class="frame-title-row">
+            <h2 class="frame-title">1.1. Tình huống dẫn nhập theo 3 bước</h2>
+            <button class="act-btn primary" id="btn-s03" onclick="advanceSlideBeat()">Bước 1/3 → Tiếp</button>
+          </div>
+          <div class="frame-content">
+            <div class="grid-3">
+              <div class="qa-card" id="s03-c1">
+                <strong style="color:var(--hue-blue); font-size:20px;">1. Bối cảnh ban đầu</strong>
+                <p style="margin:0; font-size:18px; line-height:1.42;">Trình bày sự kiện, dữ liệu hoặc hiện tượng khởi phát trong bối cảnh thực tế của đơn vị.</p>
+              </div>
+              <div class="qa-card orange dimmed" id="s03-c2">
+                <strong style="color:#C2410C; font-size:20px;">2. Điểm nghịch lí / Rủi ro</strong>
+                <p style="margin:0; font-size:18px; line-height:1.42;">Đưa ra bằng chứng gây băn khoăn khiến người học cần đặt câu hỏi kiểm chứng.</p>
+              </div>
+              <div class="qa-card green dimmed" id="s03-c3">
+                <strong style="color:var(--hue-green); font-size:20px;">3. Câu hỏi trọng tâm</strong>
+                <p style="margin:0; font-size:18px; line-height:1.42;">Chốt vấn đề cốt lõi dẫn dắt toàn bộ các phần phân tích phía sau.</p>
+              </div>
+            </div>
+            <div class="b-block green beat-hidden" id="s03-summary">
+              <div class="b-block-head"><span>Câu hỏi trọng tâm của bài</span><span>Thảo luận nhanh</span></div>
+              <div class="b-block-body">Dựa vào dữ liệu ở Bước 1 và Bước 2, cần kiểm tra khâu nào đầu tiên trước khi kết luận?</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 04: BẢNG PHÂN TÍCH CÓ CÂU HỎI SẴN & ZERO-LEAK -->
+      <section class="slide" data-title="2. Bảng đối chiếu từng bước" data-act="2. Phân tích">
+        <header class="beamer-header">
+          <svg class="hdr-logo" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><circle cx="30" cy="30" r="8" fill="#F37021"/></svg>
+          <span class="hdr-org">TÊN ĐƠN VỊ — KHOA / VIỆN NGHIÊN CỨU</span>
+          <svg class="hdr-logo" viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" rx="10" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><path d="M20 38 L30 20 L40 38 Z" fill="#00549F"/></svg>
+        </header>
+        <div class="slide-body">
+          <div class="frame-title-row">
+            <h2 class="frame-title">2.1. Phân tích từng bước theo tiêu chí</h2>
+            <button class="act-btn primary" id="btn-s04" onclick="advanceSlideBeat()">Mở từng hàng</button>
+          </div>
+          <div class="frame-content" style="gap: 14px;">
+            <p class="sub-lead" style="color:var(--hue-blue); font-weight:700;">
+              Câu hỏi: Quan sát hai tiêu chí dưới đây — dấu hiệu nào đáng chú ý và hướng xử lí phù hợp là gì?
+            </p>
+            <table class="booktabs" id="s04-table">
+              <thead>
+                <tr>
+                  <th style="width:28%;">Hạng mục kiểm tra</th>
+                  <th style="width:40%;">Bằng chứng quan sát</th>
+                  <th style="width:32%;">Kết luận &amp; Đề xuất</th>
+                </tr>
+              </thead>
+              <tbody id="s04-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 05: TỔNG KẾT -->
+      <section class="slide" data-title="3. Kết luận cốt lõi" data-act="3. Kết luận">
+        <header class="beamer-header">
+          <svg class="hdr-logo" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><circle cx="30" cy="30" r="8" fill="#F37021"/></svg>
+          <span class="hdr-org">TÊN ĐƠN VỊ — KHOA / VIỆN NGHIÊN CỨU</span>
+          <svg class="hdr-logo" viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" rx="10" fill="#EBF3FA" stroke="#00549F" stroke-width="3"/><path d="M20 38 L30 20 L40 38 Z" fill="#00549F"/></svg>
+        </header>
+        <div class="slide-body">
+          <div class="frame-title-row">
+            <h2 class="frame-title">3.1. Ba thông điệp ghi nhớ</h2>
+            <button class="act-btn primary" id="btn-s05" onclick="advanceSlideBeat()">Hiện thông điệp chốt</button>
+          </div>
+          <div class="frame-content">
+            <div class="b-block">
+              <div class="b-block-head"><span>Trả lời câu hỏi mở đầu</span><span>Tổng hợp</span></div>
+              <div class="b-block-body">Đặt bằng chứng kiểm chứng ở trung tâm; mọi kết luận định lượng cần đối chiếu trực tiếp với dữ liệu gốc.</div>
+            </div>
+            <div class="grid-3 beat-hidden" id="s05-pillars">
+              <div class="qa-card"><strong style="color:var(--hue-blue);">1. Rõ câu hỏi</strong><span>Mỗi bảng biểu, tình huống luôn gắn câu hỏi dẫn nhập trước khi mở đáp án.</span></div>
+              <div class="qa-card orange"><strong style="color:#C2410C;">2. Mở từng nhịp</strong><span>Không dồn chữ thừa hay để lộ đáp án trước khi thảo luận xong.</span></div>
+              <div class="qa-card green"><strong style="color:var(--hue-green);">3. Sạch mặt chiếu</strong><span>Ghi chú điều phối giữ riêng ở chế độ Ghi chú Giáo viên.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav id="presenter-bar" aria-label="Điều khiển bài giảng">
+    <div class="bar-group">
+      <button class="bar-btn" onclick="toggleToc()">Mục lục</button>
+      <span class="slide-counter" id="slide-counter">01 / 06</span>
+      <span class="step-pill" id="step-indicator"></span>
+    </div>
+    <div class="bar-group">
+      <span class="timer-readout" id="timer-display">02:00</span>
+      <button class="bar-btn" id="timer-toggle-btn" onclick="toggleTimer()">Chạy (T)</button>
+      <button class="bar-btn" onclick="setTimerSeconds(60, false)">1p</button>
+      <button class="bar-btn" onclick="setTimerSeconds(120, false)">2p</button>
+      <button class="bar-btn" onclick="setTimerSeconds(300, false)">5p</button>
+      <button class="bar-btn" onclick="resetTimer()">Đặt lại</button>
+      <button class="bar-btn active" id="sound-btn" onclick="toggleSound()">Chuông</button>
+    </div>
+    <div class="bar-group">
+      <button class="bar-btn" onclick="prevSlide()">Trước</button>
+      <button class="bar-btn" onclick="nextSlide()">Tiếp</button>
+      <button class="bar-btn" id="notes-btn" onclick="toggleNotes()">Ghi chú GV (N)</button>
+      <button class="bar-btn" onclick="toggleFullscreen()">Toàn màn hình (F)</button>
+    </div>
+  </nav>
+
+  <aside id="notes-drawer" aria-label="Ghi chú điều phối">
+    <div class="drawer-head">
+      <span id="notes-slide-label">Kịch bản Giáo viên — Slide 01</span>
+      <button class="bar-btn" onclick="toggleNotes(false)">Đóng (N)</button>
+    </div>
+    <div class="drawer-body" id="notes-content"></div>
+  </aside>
+
+  <div id="toc-modal" onclick="if (event.target === this) toggleToc(false);">
+    <div class="toc-panel">
+      <div class="toc-head">
+        <span>Mục lục bài trình bày</span>
+        <button class="bar-btn" onclick="toggleToc(false)">Đóng (Esc)</button>
+      </div>
+      <div class="toc-grid" id="toc-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let currentBeat = 0;
+    const slideMaxBeat = { 3: 2, 4: 2, 5: 1 };
+
+    const s04Rows = [
+      { item: 'Tiêu chí 1 · Dữ liệu đầu vào', ev: 'Có đối chiếu nguồn gốc và phạm vi sử dụng rõ ràng.', ans: 'Đạt chuẩn · Giữ nguyên quy trình', focus: false },
+      { item: 'Tiêu chí 2 · Phê duyệt đầu ra', ev: 'Thiếu người kiểm tra trước khi áp dụng rộng rãi.', ans: 'Cần bổ sung chốt duyệt', focus: true }
+    ];
+
+    function renderS04Table(revealedCount) {
+      document.getElementById('s04-tbody').innerHTML = s04Rows.map((r, i) => `
+        <tr class="${i >= revealedCount ? 'step-hidden' : ''} ${r.focus && i < revealedCount ? 'row-hole' : ''}" onclick="setSlideBeat(4, ${i + 1})" style="cursor:pointer;">
+          <td><strong>${r.item}</strong></td>
+          <td class="step-ans">${r.ev}</td>
+          <td class="step-ans" style="${r.focus && i < revealedCount ? 'color:var(--hue-red); font-weight:800;' : ''}">${r.ans}</td>
+        </tr>
+      `).join('');
+    }
+
+    function maxBeatFor(idx) { return slideMaxBeat[idx] || 0; }
+
+    function applySlideBeat(idx, beat) {
+      if (idx === 3) {
+        for (let k = 1; k <= 3; k++) document.getElementById(`s03-c${k}`).classList.toggle('dimmed', k > beat + 1);
+        document.getElementById('s03-summary').classList.toggle('beat-shown', beat >= 2);
+        document.getElementById('btn-s03').textContent = beat < 2 ? `Bước ${beat + 1}/3 → Tiếp` : 'Thu gọn lại';
+      } else if (idx === 4) {
+        renderS04Table(beat);
+        document.getElementById('btn-s04').textContent = beat === 0 ? 'Mở hàng 1' : beat === 1 ? 'Mở hàng 2' : 'Ẩn đáp án';
+      } else if (idx === 5) {
+        document.getElementById('s05-pillars').classList.toggle('beat-shown', beat >= 1);
+        document.getElementById('btn-s05').textContent = beat >= 1 ? 'Thu gọn lại' : 'Hiện thông điệp chốt';
+      }
+    }
+
+    function setSlideBeat(idx, beat) {
+      if (idx !== currentIndex) goToSlide(idx, beat);
+      else {
+        currentBeat = Math.max(0, Math.min(maxBeatFor(idx), beat));
+        applySlideBeat(currentIndex, currentBeat);
+        updateChrome();
+      }
+    }
+    function advanceSlideBeat() {
+      const m = maxBeatFor(currentIndex);
+      if (m > 0) setSlideBeat(currentIndex, currentBeat < m ? currentBeat + 1 : 0);
+    }
+    function goToSlide(idx, beat = 0) {
+      if (idx < 0 || idx >= totalSlides) return;
+      slides[currentIndex].classList.remove('active');
+      currentIndex = idx;
+      currentBeat = Math.max(0, Math.min(maxBeatFor(idx), beat));
+      slides[currentIndex].classList.add('active');
+      applySlideBeat(currentIndex, currentBeat);
+      updateChrome();
+    }
+    function nextSlide() {
+      const m = maxBeatFor(currentIndex);
+      if (currentBeat < m) { currentBeat += 1; applySlideBeat(currentIndex, currentBeat); updateChrome(); }
+      else if (currentIndex < totalSlides - 1) goToSlide(currentIndex + 1, 0);
+    }
+    function prevSlide() {
+      if (currentBeat > 0) { currentBeat -= 1; applySlideBeat(currentIndex, currentBeat); updateChrome(); }
+      else if (currentIndex > 0) goToSlide(currentIndex - 1, maxBeatFor(currentIndex - 1));
+    }
+
+    function updateChrome() {
+      document.getElementById('slide-counter').textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${totalSlides}`;
+      const pill = document.getElementById('step-indicator');
+      const m = maxBeatFor(currentIndex);
+      if (m > 0) { pill.textContent = `Bước ${currentBeat + 1}/${m + 1}`; pill.classList.add('visible'); }
+      else pill.classList.remove('visible');
+      document.getElementById('top-progress').style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+      renderNotes();
+      highlightTocCurrent();
+    }
+
+    let timerDefault = 120, timerLeft = 120, timerInterval = null, soundEnabled = true;
+    function renderTimer() {
+      const disp = document.getElementById('timer-display'), btn = document.getElementById('timer-toggle-btn');
+      disp.textContent = `${String(Math.floor(timerLeft / 60)).padStart(2, '0')}:${String(timerLeft % 60).padStart(2, '0')}`;
+      btn.classList.remove('timer-on', 'timer-warn');
+      if (timerLeft === 0) { btn.textContent = 'Hết giờ'; btn.classList.add('timer-warn'); }
+      else if (timerInterval) { btn.textContent = 'Dừng (T)'; btn.classList.add('timer-on'); }
+      else btn.textContent = 'Chạy (T)';
+    }
+    function toggleTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; renderTimer(); return; }
+      if (timerLeft === 0) timerLeft = timerDefault;
+      timerInterval = setInterval(() => {
+        if (timerLeft > 0 && --timerLeft === 0) { clearInterval(timerInterval); timerInterval = null; }
+        renderTimer();
+      }, 1000);
+      renderTimer();
+    }
+    function setTimerSeconds(sec) { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } timerDefault = timerLeft = sec; renderTimer(); }
+    function resetTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } timerLeft = timerDefault; renderTimer(); }
+    function toggleSound() { soundEnabled = !soundEnabled; const b = document.getElementById('sound-btn'); b.textContent = soundEnabled ? 'Chuông' : 'Tắt chuông'; b.classList.toggle('active', soundEnabled); }
+
+    const speakerNotes = [
+      { lead: 'Giới thiệu chủ đề và mục tiêu buổi học/báo cáo.', warn: 'Kiểm tra hiển thị toàn màn hình trước khi bắt đầu.' },
+      { lead: 'Trình bày tổng quan toàn bộ bố cục các phần chính trước khi đi sâu vào từng phần.', warn: 'Đi nhanh trong 20–30 giây để người nghe nắm lộ trình.' },
+      { lead: 'Bắt đầu Phần 1: Đặt vấn đề từ tình huống thực tiễn.', warn: 'Chuyển nhịp 5 giây.' },
+      { lead: 'Mở từng bước tình huống 1 -> 2 -> 3 để dẫn dắt câu hỏi trọng tâm.', warn: 'Cho người nghe dự đoán trước khi bấm bước 3.' },
+      { lead: 'Đọc câu hỏi màu xanh cho cả phòng cùng thảo luận 1–2 phút trước khi bấm mở từng hàng đáp án.', warn: 'Không để lộ kết luận màu đỏ trước khi trao đổi.' },
+      { lead: 'Tổng kết 3 thông điệp cốt lõi và chốt vấn đề.', warn: 'Hoàn tất buổi trình bày.' }
+    ];
+
+    let notesOpen = false;
+    function renderNotes() {
+      const n = speakerNotes[currentIndex] || { lead: '', warn: '' };
+      document.getElementById('notes-slide-label').textContent = `Kịch bản Giáo viên — Slide ${String(currentIndex + 1).padStart(2, '0')}`;
+      document.getElementById('notes-content').innerHTML = `
+        <div class="n-sec"><div class="n-label">Lời dẫn và Nhịp điều phối</div><div>${n.lead}</div></div>
+        <div class="n-sec warn"><div class="n-label">Lưu ý</div><div>${n.warn}</div></div>
+        <div class="n-sec"><div class="n-label">Phím tắt</div><div><code>← / →</code> chuyển nhịp · <code>T</code> đồng hồ · <code>N</code> ghi chú · <code>F</code> toàn màn hình</div></div>
+      `;
+    }
+    function toggleNotes(force) { notesOpen = typeof force === 'boolean' ? force : !notesOpen; document.getElementById('notes-drawer').classList.toggle('open', notesOpen); document.getElementById('notes-btn').classList.toggle('active', notesOpen); }
+
+    let tocOpen = false;
+    function buildToc() {
+      document.getElementById('toc-grid').innerHTML = slides.map((s, i) => `
+        <button class="toc-item" data-idx="${i}" onclick="goToSlide(${i}); toggleToc(false);">
+          <span class="ti-num">SLIDE ${String(i + 1).padStart(2, '0')} · ${s.dataset.act || ''}</span>
+          <span class="ti-title">${s.dataset.title || ''}</span>
+        </button>`).join('');
+    }
+    function highlightTocCurrent() { document.querySelectorAll('.toc-item').forEach((el, i) => el.classList.toggle('current', i === currentIndex)); }
+    function toggleToc(force) { tocOpen = typeof force === 'boolean' ? force : !tocOpen; document.getElementById('toc-modal').classList.toggle('open', tocOpen); }
+    function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Escape') { if (tocOpen) toggleToc(false); else if (notesOpen) toggleNotes(false); return; }
+      if (e.code === 'ArrowRight' || e.code === 'PageDown') { e.preventDefault(); nextSlide(); }
+      else if (e.code === 'ArrowLeft' || e.code === 'PageUp') { e.preventDefault(); prevSlide(); }
+      else if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); nextSlide(); }
+      else if (e.code === 'KeyN') toggleNotes();
+      else if (e.code === 'KeyF') toggleFullscreen();
+      else if (e.code === 'KeyT') toggleTimer();
+    });
+
+    function fitStage() {
+      const stage = document.getElementById('stage-viewport');
+      const vw = (stage && stage.clientWidth) ? stage.clientWidth : window.innerWidth;
+      const vh = (stage && stage.clientHeight) ? stage.clientHeight : (window.innerHeight - 44);
+      document.getElementById('deck').style.transform = `scale(${Math.min(vw / 1280, vh / 720)})`;
+    }
+    window.addEventListener('resize', fitStage);
+    document.addEventListener('fullscreenchange', () => { document.body.classList.toggle('is-fullscreen', !!document.fullscreenElement); fitStage(); });
+
+    fitStage(); renderS04Table(0); buildToc(); updateChrome(); renderTimer();
+  </script>
+</body>
+</html>
