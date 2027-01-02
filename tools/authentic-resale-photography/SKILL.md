@@ -60,6 +60,34 @@ Poshmark US buyers are **70–80% women aged 25–44** searching with intent (*"
 
 ---
 
+## 1C. Seven Proven Product States & Five De-Etsy Background Anchors (Audit of 7,099 Sold Mockups)
+
+Direct visual audit of 7,099 real sold resale mockups (including 6–10 order winners) shows that **how the garment is physically posed ("Product State") matters just as much as the background** — overly neat flat-lays with decorative corner potted plants and knitted rugs scream "Etsy/AI POD template".
+
+### A. Seven High-Converting Product States (Pick 1 Per Garment Type)
+1. **Pinched Waist + Rolled/Cuffed Short Sleeves (`Tee — Thrift Vintage Winner`):** Mid-torso physically gathered/pinched inward creating natural radiating rib folds and a tapered silhouette, with short sleeves cuffed 1–2 turns. Ideal for folk-art, graphic, and vintage tees on warm diagonal wood planks.
+2. **Tightly Tucked Long Sleeves + Ribbed Hem Bunching (`Crewneck / Long Sleeve`):** Long sleeves folded cleanly parallel/slightly angled inward tight against the torso sides, with real diagonal storage creases across the fleece and subtle bunching at the ribbed waistband.
+3. **Fresh-Out-of-Closet Wrinkled Flat-Lay (`Tee / Sweatshirt — 7-Order Winner`):** Noticeably relaxed, slightly asymmetric flat-lay with real horizontal fold creases and subtle off-center tilt (never board-flat or ironed smooth).
+4. **Doorway / Closet Hanger Gravity Drape (`Hoodie / Tee — 6-Order Winner`):** Hung on a blonde wood or dark wood hanger hooked onto a brass door hook, bedroom closet doorway edge, or chrome rod — natural downward gravity folds, slightly drooping kangaroo pocket, asymmetric loose or neatly tied drawstrings (NEVER ink stamped over drawstrings), and real room depth behind.
+5. **Wire Hanger on Outdoor Chain-Link Fence (`Tee — 10-Order Winner`):** Thin metal wire hanger hooked directly onto a galvanized chain-link fence outdoors with soft overcast daylight and blurred grass/trees behind.
+6. **Outdoor Wooden Clothespins on Clothesline (`2-Sided Tee Split`):** Two wooden clothespins gripping the outer shoulder tips on a thin wire over a sunlit backyard meadow — sharp upward shoulder peaks + natural collar sag (Front left | Back right split).
+7. **Weathered Vertical Barnwood / Dark Wood Slat Hanger (`Graphic Tee / Hoodie`):** Wooden hanger resting against rustic grey-brown vertical fence boards or dark horizontal wood slats in soft even outdoor/indoor daylight.
+
+### B. Five "De-Etsy" Real-Home Background Anchors (Ban Fake Potted-Plant Clichés on C2C)
+- **Avoid the AI/Etsy Cliché on Poshmark/Depop/Vinted:** Drop staged mini potted pothos plants + neat corner rug triangles (looks like a paid mockup pack).
+- **Use Instead:**
+  1. **Vintage Patterned Persian / Oriental Rug** over hardwood floor edge (red/navy/cream intricate weave, slight tilt — proven 7-order winner).
+  2. **Bare Matte Pale Grey / Cool Taupe Laminate Planks** (zero props, cool diffused daylight — proven 3-order winner for black/dark graphic tees).
+  3. **Real Lived-In Doorway / White Paneled Door With Brass Hook & Wall Edge** (partial wall poster edge, open closet wardrobe, or hallway depth — proven 6-order winner).
+  4. **Dark Charcoal Paneled Door or Horizontal Dark Wood Slats** (moody contrast for vintage graphic tees).
+  5. **Outdoor Everyday Anchors** (galvanized chain-link fence, weathered grey barnwood fence, backyard clothesline — proven 10-order winner).
+
+### C. Platform Split Rule (Critical Trade-Off)
+- **Poshmark / Depop / Vinted (C2C Personal Closet):** Push maximum thrift realism (Pinched Waist, Wrinkled Persian Rug Flat-Lay, Open Doorway Hanger, Chain-Link/Barnwood).
+- **TikTok Shop US (Shop Tab Cover #1):** Mobile CTR requires **0.5-second print legibility** — keep Cover #1 cleaner and less creased over the chest text (`Tucked-Sleeve Wood Flat-Lay`, `Pale Grey Laminate`, or `White Door Hanger`), and reserve heavily wrinkled or outdoor shots for Photos #3–#4 and short-form videos.
+
+---
+
 ## 2. Multi-Account Anti-Link Isolation Rules
 
 - **Hats (`Vinted`):**

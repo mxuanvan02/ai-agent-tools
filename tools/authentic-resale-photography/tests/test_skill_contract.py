@@ -14,6 +14,8 @@ class TestAuthenticResalePhotographyContract(unittest.TestCase):
         for required in (
             "Five Visual Realism Laws",
             "Spatial Continuity & Color Parity Law",
+            "Seven Proven Product States",
+            "Platform Split Rule",
             "Hoodie Drawstring & Print Placement Gate",
             "Metadata Sanitization Gate",
             "Anti-Industrial Human Listing Copy Rules",
